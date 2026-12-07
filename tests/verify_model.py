@@ -22,7 +22,8 @@ def model(sc):
     off=(tm(sc['now'])-s)%1440
     if off>L+180: off=0
     off=min(off,L); el=eff(off)
-    earned=sc['pickCount']/22+sc['transCount']/19
+    pn=sc.get('pickNorm',22); tn=sc.get('transNorm',19); g=sc.get('goalPct',100)/100
+    earned=sc['pickCount']/pn+sc['transCount']/tn
     segs=sc['segments']
     def fnm(fn,up):
         t=0
@@ -34,19 +35,19 @@ def model(sc):
         return t
     rem=total-el; act=sc['activeFn']
     pm=fnm('pick',off)+(rem if act=='pick' else 0); tmn=fnm('trans',off)+(rem if act=='trans' else 0)
-    remN=max(0,total/60-earned)
+    remN=max(0,total/60*g-earned)
     r={'stripPct':f"{math.floor(earned*60/total*100+1e-9)}%",
-       'stripPlan':f"{jsround(el/total*100)}%",
-       'pickTarget':str(math.ceil(pm/60*22-1e-9)),'transTarget':str(math.ceil(tmn/60*19-1e-9)),
+       'stripPlan':f"{jsround(el/total*100*g)}%",
+       'pickTarget':str(math.ceil(pm/60*pn*g-1e-9)),'transTarget':str(math.ceil(tmn/60*tn*g-1e-9)),
        'worked':f"Wypracowano: {earned:.2f}h / {total/60:.2f}h"}
-    dm=jsround((earned-el/60)*60)
+    dm=jsround((earned-el/60*g)*60)
     r['balance']=f"+{dm} min" if dm>0 else (f"{dm} min" if dm<0 else "±0 min")
     pmS=fnm('pick',off); tmS=fnm('trans',off)
     r['pickPace']=f"{(sc['pickCount']/(pmS/60) if pmS>1 else 0):.1f}"
     r['transPace']=f"{(sc['transCount']/(tmS/60) if tmS>1 else 0):.1f}"
     if remN<=0: r['reqTrans']='0.0 transp./h'
     elif rem<=0: r['reqTrans']='∞ transp./h'
-    else: r['reqTrans']=f"{remN*19/(rem/60):.1f} transp./h"
+    else: r['reqTrans']=f"{remN*tn/(rem/60):.1f} transp./h"
     return r
 def scenario():
     st,en=random.choice([('06:00','14:00'),('14:00','22:00'),('22:00','06:00'),('07:00','15:30'),('20:00','08:00')])
@@ -61,7 +62,9 @@ def scenario():
         segs.append({'fn':'trans' if segs[-1]['fn']=='pick' else 'pick','o':random.randint(segs[-1]['o']+1,o)})
     return {'shiftStart':st,'shiftEnd':en,'breakMinutes':bmin,'breakStart':bstart,'deductBreak':random.random()<0.75,
             'now':f"{now//60:02d}:{now%60:02d}",'pickCount':random.randint(0,200),'transCount':random.randint(0,180),
-            'segments':segs,'activeFn':segs[-1]['fn'],'cfgVersion':3}
+            'segments':segs,'activeFn':segs[-1]['fn'],'cfgVersion':3,
+            # połowa scenariuszy: domyślne normy i cel 100%, reszta losowe
+            **({} if random.random()<0.5 else {'pickNorm':random.choice([18,20,22,24.5,30]),'transNorm':random.choice([15,19,21,25]),'goalPct':random.choice([100,105,110,115,120,90])})}
 ids={'stripPct':'#stripPct','stripPlan':'#stripPlan','pickTarget':'#pickTargetText','transTarget':'#transTargetText',
      'worked':'#workedHoursBadge','balance':'#stripBalance','pickPace':'#pickPaceText','transPace':'#transPaceText','reqTrans':'#reqTransPaceText'}
 bad=0; N=int(sys.argv[2]) if len(sys.argv)>2 else 200

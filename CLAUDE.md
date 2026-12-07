@@ -1,7 +1,8 @@
 # NormaLive — kontekst dla Claude Code
 
 Telefoniczne narzędzie (jedna strona HTML) do śledzenia normy na zmianie w magazynie:
-**Kompletacja** (norma 22 lok./h) i **Transporty** (norma 19 transp./h). Użytkownik pracuje
+**Kompletacja** (domyślnie 22 lok./h) i **Transporty** (domyślnie 19 transp./h); normy ustawia się w ustawieniach.
+Na żywo: https://pxrosa-dev.github.io/normalive/ (push do `main` publikuje sam). Użytkownik pracuje
 głównie na nockach 22:00–06:00, przerwa 30 min. Interfejs i komentarze po polsku.
 
 ## Struktura
@@ -20,6 +21,9 @@ głównie na nockach 22:00–06:00, przerwa 30 min. Interfejs i komentarze po po
   - `verify_model.py dist/index.html [N]` — niezależny model obliczeń vs strona na N losowych scenariuszach (oczekiwane: wszystkie zgodne; pojedyncza różnica w 1. miejscu po przecinku tempa to zaokrąglenie toFixed vs Python — OK)
   - `switch_scenario.py`, `forecast.py`, `iphone_layout.py` — scenariusz zmiany funkcji, prognoza godziny 100%, układ na iPhonie 13
   - `new_features.py` — Cofnij, korekta odcinków, eksport/import, PWA offline (oczekiwane: „WSZYSTKO OK”)
+  - `roadmap2.py` — alarm przed końcem przerwy, cel, normy, wykres tempa, statystyki historii, karta zmiany
+    (oczekiwane: „WSZYSTKO OK”; zapisuje zrzuty `rm2_*.png` w bieżącym katalogu)
+  - `verify_model.py` losuje też normy i cel (połowa scenariuszy).
   - Uruchamiaj z katalogu projektu, np. `python3 tests/verify_model.py dist/index.html 200`
 
 ## Zasady obliczeń (nie psuć!)
@@ -29,8 +33,11 @@ głównie na nockach 22:00–06:00, przerwa 30 min. Interfejs i komentarze po po
   Jedno źródło prawdy: `getBreakWindow()`, `getBreakDeductMins()`, `getTotalWorkMins()`,
   `getEffectiveWorkMins(offset)`, `workMinsToClockOffset()`. Z godziną przerwy plan stoi w
   przerwie; bez godziny przerwa jest rozłożona proporcjonalnie. Godzina przerwy poza zmianą = brak godziny.
-- Wynik łączny w **godzinach normatywnych**: `lok/22 + transp/19`. % normy = to / czas pracy całej zmiany.
-  Plan = minuty czystej pracy, które minęły. Bilans = wypracowane − plan.
+- Wynik łączny w **godzinach normatywnych**: `lok/PICK_NORM + transp/TRANS_NORM` (normy z `state.pickNorm`,
+  `state.transNorm`, ustawiane przez `applyNorms()` — wołaj po każdej podmianie `state`).
+  % normy = to / czas pracy całej zmiany. Plan = minuty czystej pracy, które minęły. Bilans = wypracowane − plan.
+- **Własny cel** `state.goalPct` (50–200, domyślnie 100), `g = goalFactor()`: mnoży plan — cele funkcji,
+  plan %, bilans, „zostało”, wymagane tempo, godzinę celu i rozkład godzinowy. „% normy” i tempo się NIE skalują.
 - **Funkcje i odcinki:** `state.activeFn` + `state.segments [{fn, o}]` (o = minuta od startu zmiany, pełna minuta).
   Cel funkcji = minuty pracy w jej odcinkach × norma; plan zakłada, że aktywna funkcja trwa do końca zmiany.
   Tempo funkcji = sztuki / czas w tej funkcji. Nadwyżka/strata przechodzi między funkcjami.
@@ -44,7 +51,8 @@ głównie na nockach 22:00–06:00, przerwa 30 min. Interfejs i komentarze po po
 - `hold`: `null` (chodzi) | `idle` | `manual` | `break` | `off` | `inactive` (druga funkcja).
   `autoPhaseCheck()` pauzuje w przerwie / poza zmianą i nadrabia przerwę, jeśli ekran był zgaszony.
 - Przestoje: `idleCount`, `idleSec` na licznik; `settleIdle(t, untilMs)`.
-- Alarm co 15 s, ostrzeżenie < 1 min. Tryb „Alarm przy zgaszonym ekranie”: jeden element `<audio>`
+- Alarm co 15 s, ostrzeżenie < 1 min. **Alarm 2 min przed końcem przerwy** (`checkBreakEndAlert()` w
+  `autoPhaseCheck()`): tylko z godziną przerwy, raz na przerwę (`state.breakAlertKey` = minuta startu przerwy). Tryb „Alarm przy zgaszonym ekranie”: jeden element `<audio>`
   gra niesłyszalną pętlę (30 Hz) i podmienia źródło na alarm — tak działa na iOS przy blokadzie.
   Na iOS dźwięk zawsze idzie przez `<audio>` (gra mimo przełącznika wyciszenia). Wake Lock opcjonalny.
 
@@ -63,6 +71,14 @@ głównie na nockach 22:00–06:00, przerwa 30 min. Interfejs i komentarze po po
 - Service worker: cache-first (działa bez zasięgu), czcionki Google cache'owane osobno; po nowym buildzie
   toast „Dostępna nowa wersja → Odśwież”. Strona prosi o `navigator.storage.persist()`.
 
+## Wykresy, statystyki, karta
+
+- Wykres tempa (`renderPaceChart()`, SVG): `paceSeries()` = plan z `getEffectiveWorkMins` × cel vs narastająco
+  z `state.events`; pas przerwy; dotknięcie → celownik + dymek (`showPaceTip`). Tabelą tych danych jest rozkład godzinowy.
+- Historia: `historyStats()` — średnie 7/30 dni, najlepsza zmiana, przestoje, cel osiągnięty, trend (5 ostatnich vs 5 wcześniejszych);
+  słupki ostatnich 14 zmian (zielony = cel osiągnięty, bursztynowy = poniżej). Wpis historii zapisuje też `goal`.
+- Karta zmiany: `drawSummaryCard()` → PNG 1080×1350 na canvasie, `shareSummaryCard()` (udostępnianie albo pobranie).
+
 ## Cofnij, kopia, odcinki
 
 - **Cofnij**: `offerUndo(text, snapshot())` po akcji → toast z przyciskiem na 6 s; `doUndo()` przywraca
@@ -76,13 +92,10 @@ głównie na nockach 22:00–06:00, przerwa 30 min. Interfejs i komentarze po po
 
 ## Roadmapa (do zrobienia, w kolejności)
 
-Zrobione: hosting + PWA, kopia zapasowa, Cofnij, korekta godziny przełączenia funkcji.
+Zrobione: hosting + PWA, kopia zapasowa, Cofnij, korekta godziny przełączenia funkcji, alarm przed końcem
+przerwy, wykres tempa, statystyki historii, własny cel, konfigurowalne normy, karta podsumowania.
 
-1. Alarm 2 min przed końcem przerwy.
-2. Wykres tempa w trakcie zmiany (rzeczywiste vs plan) z `state.events`.
-3. Statystyki z historii zmian: średnia tydzień/miesiąc, najlepsza zmiana, przestoje, trend.
-4. Własny cel (np. 110%).
-5. Konfigurowalne normy i dodatkowe funkcje (teraz `PICK_NORM=22`, `TRANS_NORM=19` na sztywno).
-6. Karta podsumowania zmiany jako obrazek do udostępnienia.
+1. Dodatkowe funkcje (trzecia i kolejne, z własną nazwą i normą) — wymaga uogólnienia kart, `segments`,
+   liczników i obliczeń z `pick`/`trans` na listę funkcji.
 
 Po każdej zmianie w obliczeniach: przebuduj i uruchom `tests/verify_model.py` (zaktualizuj model, jeśli zmieniasz zasady celowo).
