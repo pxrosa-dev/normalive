@@ -1,0 +1,11 @@
+{
+  "name": "normalive",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -c tailwind.config.js -i scripts/tailwind.in.css -o dist/tailwind.css --minify && node scripts/inline.js && node scripts/icons.js",
+    "serve": "node scripts/serve.js"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  }
+}

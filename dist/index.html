@@ -1,0 +1,2411 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080c14" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NormaLive" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" id="appleIcon" href="icons/apple-touch-icon.png" />
+  <title>NormaLive — Kompletacja i Transporty</title>
+  <!-- Czcionki ładowane nieblokująco: offline strona użyje czcionek systemowych -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.-right-16{right:-4rem}.-top-16{top:-4rem}.bottom-0{bottom:0}.bottom-2{bottom:.5rem}.left-1\/2{left:50%}.left-4{left:1rem}.top-0{top:0}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.-ml-px{margin-left:-1px}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2\.5{margin-bottom:.625rem}.ml-auto{margin-left:auto}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-2{height:.5rem}.h-2\.5{height:.625rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-40{height:10rem}.h-9{height:2.25rem}.h-\[18px\]{height:18px}.h-\[76px\]{height:76px}.h-full{height:100%}.min-h-\[40px\]{min-height:40px}.min-h-screen{min-height:100vh}.w-0\.5{width:.125rem}.w-16{width:4rem}.w-2{width:.5rem}.w-2\.5{width:.625rem}.w-4{width:1rem}.w-40{width:10rem}.w-9{width:2.25rem}.w-\[104px\]{width:104px}.w-\[18px\]{width:18px}.w-\[3px\]{width:3px}.w-full{width:100%}.w-max{width:-moz-max-content;width:max-content}.min-w-0{min-width:0}.max-w-2xl{max-width:42rem}.max-w-\[calc\(100vw-24px\)\]{max-width:calc(100vw - 24px)}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-wrap{flex-wrap:wrap}.items-end{align-items:flex-end}.items-center{align-items:center}.items-baseline{align-items:baseline}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-x-3{-moz-column-gap:.75rem;column-gap:.75rem}.gap-y-0\.5{row-gap:.125rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.125rem*var(--tw-space-y-reverse))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.875rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.overflow-hidden,.truncate{overflow:hidden}.truncate{text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-\[28px\]{border-radius:28px}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-500\/40{border-color:rgba(245,158,11,.4)}.border-amber-500\/70{border-color:rgba(245,158,11,.7)}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-emerald-500\/20{border-color:rgba(16,185,129,.2)}.border-emerald-500\/25{border-color:rgba(16,185,129,.25)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-emerald-500\/35{border-color:rgba(16,185,129,.35)}.border-emerald-500\/40{border-color:rgba(16,185,129,.4)}.border-emerald-500\/50{border-color:rgba(16,185,129,.5)}.border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-rose-500\/40{border-color:rgba(244,63,94,.4)}.border-sky-500\/20{border-color:rgba(14,165,233,.2)}.border-sky-500\/25{border-color:rgba(14,165,233,.25)}.border-sky-500\/30{border-color:rgba(14,165,233,.3)}.border-sky-500\/40{border-color:rgba(14,165,233,.4)}.border-slate-600{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85/var(--tw-border-opacity,1))}.border-slate-700\/80{border-color:rgba(51,65,85,.8)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59/var(--tw-border-opacity,1))}.border-slate-800\/70{border-color:rgba(30,41,59,.7)}.border-slate-800\/80{border-color:rgba(30,41,59,.8)}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/5{border-color:hsla(0,0%,100%,.05)}.bg-\[\#070b13\]\/90{background-color:rgba(7,11,19,.9)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-amber-500\/20{background-color:rgba(245,158,11,.2)}.bg-amber-500\/25{background-color:rgba(245,158,11,.25)}.bg-amber-950\/20{background-color:rgba(69,26,3,.2)}.bg-amber-950\/40{background-color:rgba(69,26,3,.4)}.bg-black\/25{background-color:rgba(0,0,0,.25)}.bg-black\/30{background-color:rgba(0,0,0,.3)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-emerald-500\/10{background-color:rgba(16,185,129,.1)}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-emerald-500\/20{background-color:rgba(16,185,129,.2)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.bg-rose-500\/15{background-color:rgba(244,63,94,.15)}.bg-rose-500\/20{background-color:rgba(244,63,94,.2)}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.bg-rose-950\/60{background-color:rgba(76,5,25,.6)}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-sky-500{--tw-bg-opacity:1;background-color:rgb(14 165 233/var(--tw-bg-opacity,1))}.bg-sky-500\/10{background-color:rgba(14,165,233,.1)}.bg-sky-500\/15{background-color:rgba(14,165,233,.15)}.bg-sky-500\/20{background-color:rgba(14,165,233,.2)}.bg-slate-500{--tw-bg-opacity:1;background-color:rgb(100 116 139/var(--tw-bg-opacity,1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/50{background-color:rgba(15,23,42,.5)}.bg-slate-900\/90{background-color:rgba(15,23,42,.9)}.bg-slate-950\/75{background-color:rgba(2,6,23,.75)}.bg-slate-950\/80{background-color:rgba(2,6,23,.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/5{background-color:hsla(0,0%,100%,.05)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-emerald-400{--tw-gradient-from:#34d399 var(--tw-gradient-from-position);--tw-gradient-to:rgba(52,211,153,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-emerald-500{--tw-gradient-from:#10b981 var(--tw-gradient-from-position);--tw-gradient-to:rgba(16,185,129,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-sky-400{--tw-gradient-from:#38bdf8 var(--tw-gradient-from-position);--tw-gradient-to:rgba(56,189,248,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-teal-400{--tw-gradient-to:rgba(45,212,191,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#2dd4bf var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-sky-400{--tw-gradient-to:#38bdf8 var(--tw-gradient-to-position)}.to-sky-500{--tw-gradient-to:#0ea5e9 var(--tw-gradient-to-position)}.to-teal-600{--tw-gradient-to:#0d9488 var(--tw-gradient-to-position)}.p-1{padding:.25rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.pb-16{padding-bottom:4rem}.pb-2{padding-bottom:.5rem}.pb-2\.5{padding-bottom:.625rem}.pb-5{padding-bottom:1.25rem}.pl-4{padding-left:1rem}.pr-1\.5{padding-right:.375rem}.pr-3{padding-right:.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-2\.5{padding-top:.625rem}.pt-3\.5{padding-top:.875rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[15px\]{font-size:15px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-emerald-300\/90{color:rgba(110,231,183,.9)}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-rose-200{--tw-text-opacity:1;color:rgb(254 205 211/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-sky-300{--tw-text-opacity:1;color:rgb(125 211 252/var(--tw-text-opacity,1))}.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.accent-emerald-500{accent-color:#10b981}.opacity-60{opacity:.6}.opacity-80{opacity:.8}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-\[0_0_6px_\#fff\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_6px_\#fff\]{--tw-shadow:0 0 6px #fff;--tw-shadow-colored:0 0 6px var(--tw-shadow-color)}.shadow-\[0_0_8px_\#fff\]{--tw-shadow:0 0 8px #fff;--tw-shadow-colored:0 0 8px var(--tw-shadow-color)}.shadow-\[0_0_8px_\#fff\],.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-md{--tw-shadow:0 4px 6px -1px rgba(0,0,0,.1),0 2px 4px -2px rgba(0,0,0,.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color),0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-emerald-500\/20{--tw-shadow-color:rgba(16,185,129,.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/25{--tw-shadow-color:rgba(16,185,129,.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-emerald-500\/30{--tw-shadow-color:rgba(16,185,129,.3);--tw-shadow:var(--tw-shadow-colored)}.shadow-sky-500\/25{--tw-shadow-color:rgba(14,165,233,.25);--tw-shadow:var(--tw-shadow-colored)}.shadow-sky-500\/30{--tw-shadow-color:rgba(14,165,233,.3);--tw-shadow:var(--tw-shadow-colored)}.blur-3xl{--tw-blur:blur(64px)}.blur-3xl,.invert{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.invert{--tw-invert:invert(100%)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.selection\:bg-emerald-500\/30 ::-moz-selection{background-color:rgba(16,185,129,.3)}.selection\:bg-emerald-500\/30 ::selection{background-color:rgba(16,185,129,.3)}.selection\:text-emerald-200 ::-moz-selection{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.selection\:text-emerald-200 ::selection{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.selection\:bg-emerald-500\/30::-moz-selection{background-color:rgba(16,185,129,.3)}.selection\:bg-emerald-500\/30::selection{background-color:rgba(16,185,129,.3)}.selection\:text-emerald-200::-moz-selection{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.selection\:text-emerald-200::selection{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.hover\:border-slate-600:hover{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77/var(--tw-bg-opacity,1))}.hover\:bg-emerald-500:hover{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.hover\:bg-rose-500:hover{--tw-bg-opacity:1;background-color:rgb(244 63 94/var(--tw-bg-opacity,1))}.hover\:bg-rose-500\/25:hover{background-color:rgba(244,63,94,.25)}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85/var(--tw-bg-opacity,1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59/var(--tw-bg-opacity,1))}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.focus\:border-amber-400:focus{--tw-border-opacity:1;border-color:rgb(251 191 36/var(--tw-border-opacity,1))}.focus\:border-emerald-400:focus{--tw-border-opacity:1;border-color:rgb(52 211 153/var(--tw-border-opacity,1))}.focus\:border-emerald-500:focus{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.focus\:border-sky-400:focus{--tw-border-opacity:1;border-color:rgb(56 189 248/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.active\:scale-\[0\.98\]:active{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.active\:scale-\[0\.98\]:active{--tw-scale-x:0.98;--tw-scale-y:0.98}.active\:bg-rose-600:active{--tw-bg-opacity:1;background-color:rgb(225 29 72/var(--tw-bg-opacity,1))}.active\:text-slate-200:active{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:p-5{padding:1.25rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}</style>
+  <style>
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      background-color: #070b13;
+    }
+    body {
+      background-color: #070b13;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overscroll-behavior-y: none;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Tło na osobnej warstwie (background-attachment: fixed nie działa na iOS) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(16, 185, 129, 0.10), transparent 60%),
+        radial-gradient(800px 500px at 110% 10%, rgba(56, 189, 248, 0.09), transparent 60%);
+    }
+    /* Bez zoomu przy szybkim stukaniu i bez opóźnienia dotyku */
+    button, input, label, a { touch-action: manipulation; }
+    button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    /* iOS powiększa stronę, gdy pole ma czcionkę < 16px */
+    input, select, textarea { font-size: 16px !important; }
+    #pickCountInput, #transCountInput { font-size: 2.25rem !important; }
+    input[type="time"] {
+      -webkit-appearance: none;
+      appearance: none;
+      min-height: 40px;
+      line-height: 1.2;
+      text-align: left;
+      color-scheme: dark;
+    }
+    input[type="time"]::-webkit-date-and-time-value { text-align: left; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+    input[type="time"]::-webkit-calendar-picker-indicator {
+      filter: invert(0.85);
+      cursor: pointer;
+    }
+    .card-surface {
+      background: linear-gradient(180deg, rgba(22, 31, 49, 0.78) 0%, rgba(12, 18, 31, 0.92) 100%);
+      border-width: 1px;
+      border-style: solid;
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+    .pulse-live {
+      animation: pulseLive 2s infinite;
+    }
+    @keyframes pulseLive {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .alarm-glow {
+      animation: alarmGlow 1s infinite;
+    }
+    @keyframes alarmGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.35); }
+      50% { box-shadow: 0 0 24px 2px rgba(244, 63, 94, 0.55); }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16 selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- 1. NAGŁÓWEK + PASEK STANU (zawsze widoczny) -->
+  <header class="sticky top-0 z-30 border-b border-white/5 bg-[#070b13]/90 backdrop-blur-xl" style="padding-top: env(safe-area-inset-top)">
+    <div class="max-w-2xl mx-auto px-4 pt-2.5 pb-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center shrink-0 shadow-lg shadow-emerald-500/20">
+          <svg class="w-[18px] h-[18px] text-slate-950" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-extrabold text-[15px] tracking-tight text-white leading-none">NormaLive</h1>
+          <p id="headerShiftInfo" class="text-[11px] text-slate-400 truncate mt-1">22:00–06:00 • Przerwa 30m</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="clockToggleBtn" type="button" title="Kliknij, aby zasymulować inną godzinę"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition active:scale-95 bg-emerald-500/10 border-emerald-500/30 text-emerald-300">
+          <span id="clockDot" class="w-2 h-2 rounded-full bg-emerald-400 pulse-live"></span>
+          <span id="clockText" class="font-mono text-sm">00:00</span>
+        </button>
+        <button id="settingsToggleBtn" type="button" title="Ustawienia zmiany"
+          class="w-9 h-9 flex items-center justify-center rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition active:scale-95">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Pasek stanu: wykonanie normy vs plan + bilans -->
+    <div class="max-w-2xl mx-auto px-4 pb-2.5">
+      <div class="flex items-end justify-between mb-1.5">
+        <div class="flex items-baseline gap-1.5">
+          <span id="stripPct" class="font-mono text-xl font-extrabold text-white leading-none">0%</span>
+          <span class="text-[11px] text-slate-400">normy • plan <span id="stripPlan" class="font-mono text-slate-200">0%</span></span>
+        </div>
+        <span id="stripBalance" class="px-2 py-0.5 rounded-lg font-mono text-xs font-bold bg-sky-500/15 text-sky-300">±0 min</span>
+      </div>
+      <div class="relative h-2 w-full bg-white/5 rounded-full overflow-hidden">
+        <div id="stripBar" class="h-full bg-gradient-to-r from-emerald-400 to-sky-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+        <div id="stripMarker" class="absolute top-0 bottom-0 w-[3px] -ml-px bg-white rounded-full shadow-[0_0_6px_#fff] transition-all duration-500" style="left: 0%"></div>
+      </div>
+
+      <!-- Przełącznik funkcji: na czym teraz pracujesz -->
+      <div class="mt-2.5 grid grid-cols-2 gap-1 p-1 rounded-2xl bg-white/5 border border-white/10">
+        <button type="button" data-fn="pick" class="fn-btn h-9 rounded-xl text-xs font-bold uppercase tracking-wide transition">Kompletacja</button>
+        <button type="button" data-fn="trans" class="fn-btn h-9 rounded-xl text-xs font-bold uppercase tracking-wide transition">Transporty</button>
+      </div>
+      <button type="button" id="fnInfoBtn" title="Popraw godziny przełączenia funkcji" class="mt-1.5 w-full flex items-center gap-1.5 text-left text-[11px] text-slate-400 active:text-slate-200">
+        <span id="fnInfoText" class="truncate min-w-0">Funkcja: Kompletacja od startu zmiany</span>
+        <span class="shrink-0 ml-auto px-1.5 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-semibold">✎ popraw</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-3.5 pt-3.5 space-y-3.5" style="padding-bottom: env(safe-area-inset-bottom)">
+
+    <!-- Powiadomienie Toast -->
+    <div id="toastEl" role="status" aria-live="polite" style="bottom: calc(env(safe-area-inset-bottom) + 20px)" class="hidden fixed left-1/2 -translate-x-1/2 z-50 w-max max-w-[calc(100vw-24px)] flex items-center gap-3 pl-4 pr-1.5 py-1.5 min-h-[40px] rounded-2xl bg-slate-800 border border-slate-600 text-white text-xs font-semibold shadow-2xl pointer-events-none">
+      <span id="toastText" class="py-1"></span>
+      <button type="button" id="toastActionBtn" class="hidden pointer-events-auto shrink-0 h-9 px-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 text-xs font-extrabold uppercase tracking-wide transition"></button>
+    </div>
+
+    <!-- Pasek symulacji godziny (ukryty domyślnie) -->
+    <section id="simBar" class="hidden card-surface rounded-2xl p-3 border-amber-500/40 bg-amber-950/20">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-[11px] font-bold uppercase">Symulacja</span>
+          <span class="text-xs text-slate-300">Sprawdź plan dla godziny:</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <input type="time" id="simTimeInput" class="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-sm font-mono text-white focus:outline-none focus:border-amber-400" />
+          <button id="liveResetBtn" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition active:scale-95">
+            Na żywo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Korekta godzin przełączenia funkcji (odcinki) -->
+    <section id="segEditor" class="hidden card-surface rounded-2xl p-4 space-y-3 border-slate-700/80">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h2 class="font-bold text-sm text-white">✎ Godziny przełączeń</h2>
+        <button id="segEditorCloseBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">
+          Zamknij ✕
+        </button>
+      </div>
+      <p class="text-[11px] text-slate-400 leading-snug">Przełączenie zapisało się później, niż faktycznie zaczęła się praca? Ustaw prawdziwą godzinę startu odcinka i stuknij „Zapisz” — cele i tempo przeliczą się same. Odcinek możesz też usunąć (sąsiednie się połączą).</p>
+      <div id="segList" class="space-y-2"></div>
+    </section>
+
+    <!-- Zwijany panel "Ustawienia zmiany" (domyślnie zwinięty) -->
+    <section id="settingsPanel" class="hidden card-surface rounded-2xl p-4 space-y-4 border-slate-700/80">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <h2 class="font-bold text-sm text-white">⚙️ Ustawienia zmiany</h2>
+        <button id="settingsCloseBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300">
+          Zamknij ✕
+        </button>
+      </div>
+
+      <!-- Presety zmian -->
+      <div>
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Wybierz zmianę</span>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-shift-preset="I" class="shift-preset-btn py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-center transition">
+            <div class="text-xs font-bold text-white">I Zmiana</div>
+            <div class="text-[11px] font-mono text-slate-400">06:00 – 14:00</div>
+          </button>
+          <button type="button" data-shift-preset="II" class="shift-preset-btn py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-center transition">
+            <div class="text-xs font-bold text-white">II Zmiana</div>
+            <div class="text-[11px] font-mono text-slate-400">14:00 – 22:00</div>
+          </button>
+          <button type="button" data-shift-preset="III" class="shift-preset-btn py-2 px-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-center transition">
+            <div class="text-xs font-bold text-white">III Nocka</div>
+            <div class="text-[11px] font-mono text-slate-400">22:00 – 06:00</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Własne godziny startu i końca -->
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="shiftStartInput" class="block text-xs text-slate-400 mb-1">Start zmiany</label>
+          <input type="time" id="shiftStartInput" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label for="shiftEndInput" class="block text-xs text-slate-400 mb-1">Koniec zmiany</label>
+          <input type="time" id="shiftEndInput" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-emerald-500" />
+        </div>
+      </div>
+
+      <!-- Przerwa: długość + opcjonalna godzina -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-800/80">
+        <div>
+          <span class="block text-xs text-slate-400 mb-1.5">Długość przerwy</span>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" data-break-min="0" class="break-min-btn py-2 rounded-xl border text-xs font-mono font-bold transition">0 min</button>
+            <button type="button" data-break-min="15" class="break-min-btn py-2 rounded-xl border text-xs font-mono font-bold transition">15 min</button>
+            <button type="button" data-break-min="30" class="break-min-btn py-2 rounded-xl border text-xs font-mono font-bold transition">30 min</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="breakStartInput" class="block text-xs text-slate-400 mb-1.5">Godzina przerwy (opcjonalnie)</label>
+          <div class="flex gap-1.5">
+            <input type="time" id="breakStartInput" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-sm font-mono text-white focus:outline-none focus:border-emerald-500" />
+            <button type="button" id="clearBreakTimeBtn" title="Wyczyść godzinę przerwy" class="px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Odliczanie przerwy od celu + Dźwięk alarmu 5 min -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        <label class="flex items-center gap-2.5 cursor-pointer bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2.5 select-none">
+          <input type="checkbox" id="deductBreakCheckbox" class="w-4 h-4 accent-emerald-500 rounded" />
+          <span class="text-xs text-slate-200 leading-tight">Odlicz przerwę od celu (przerwa nie liczy się do normy)</span>
+        </label>
+
+        <button type="button" id="soundToggleBtn" class="flex items-center justify-between bg-slate-900/90 border border-slate-700/80 hover:border-slate-600 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-200 transition">
+          <span>Alarm dźwiękowy (co 15 s)</span>
+          <span id="soundStateBadge" class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-800 text-slate-400">WYŁ.</span>
+        </button>
+
+        <button type="button" id="vibrateToggleBtn" class="vibrate-opt flex items-center justify-between bg-slate-900/90 border border-slate-700/80 hover:border-slate-600 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-200 transition">
+          <span>Wibracje (Android)</span>
+          <span id="vibrateStateBadge" class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-800 text-slate-400">WYŁ.</span>
+        </button>
+
+        <button type="button" id="bgToggleBtn" class="flex items-center justify-between bg-slate-900/90 border border-slate-700/80 hover:border-slate-600 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-200 transition">
+          <span>Alarm przy zgaszonym ekranie</span>
+          <span id="bgStateBadge" class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-800 text-slate-400">WYŁ.</span>
+        </button>
+
+        <button type="button" id="wakeToggleBtn" class="flex items-center justify-between bg-slate-900/90 border border-slate-700/80 hover:border-slate-600 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-200 transition">
+          <span>Ekran zawsze włączony</span>
+          <span id="wakeStateBadge" class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-800 text-slate-400">WYŁ.</span>
+        </button>
+      </div>
+      <p class="text-[11px] text-slate-500 leading-snug">
+        Czas liczy się zawsze, także przy zgaszonym ekranie. „Alarm przy zgaszonym ekranie” odtwarza niesłyszalny dźwięk w tle, dzięki czemu telefon nie usypia strony i alarm zadzwoni w kieszeni (najlepiej działa na Androidzie w Chrome; nie zamykaj karty).
+      </p>
+
+      <!-- Kopia zapasowa: eksport / import całego stanu do pliku JSON -->
+      <div class="pt-2 border-t border-slate-800/80 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Kopia zapasowa</span>
+          <span id="backupInfoText" class="text-[11px] text-slate-500 truncate"></span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="exportBtn" class="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition active:scale-95">⬇ Eksportuj do pliku</button>
+          <button type="button" id="importBtn" class="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition active:scale-95">⬆ Importuj z pliku</button>
+        </div>
+        <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
+        <p class="text-[11px] text-slate-500 leading-snug">Plik JSON z licznikami, odcinkami, dziennikiem odbić, historią i ustawieniami zmiany. Import zastępuje obecne dane (można cofnąć).</p>
+      </div>
+
+      <!-- Wyzeruj zmianę (bezpieczne dwustopniowe potwierdzenie bez window.confirm) -->
+      <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2">
+        <span class="text-[11px] text-slate-400">Nowa zmiana? Wyzeruj liczniki:</span>
+        <div id="resetStep1Wrap">
+          <button type="button" id="resetShiftBtn" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-bold transition">
+            Wyzeruj zmianę
+          </button>
+        </div>
+        <div id="resetStep2Wrap" class="hidden flex items-center gap-1.5">
+          <button type="button" id="resetCancelBtn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">
+            Anuluj
+          </button>
+          <button type="button" id="resetConfirmBtn" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">
+            Potwierdź reset!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- =================================================================== -->
+    <!-- Kompletacja (norma 22/h)                                             -->
+    <!-- =================================================================== -->
+    <section id="pickCard" class="card-surface rounded-[28px] p-4 border-emerald-500/20 relative overflow-hidden transition-opacity">
+      <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+
+      <div class="relative flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-300 flex items-center justify-center shrink-0"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg></span>
+          <div class="min-w-0">
+            <h2 class="font-extrabold text-[15px] tracking-wide text-white uppercase leading-none">Kompletacja</h2>
+            <p class="text-[11px] text-slate-400 mt-1">Norma <span class="font-mono text-slate-200">22/h</span> • <span id="pickTimeText" class="font-mono text-slate-200">0h 00m</span> • cel <strong id="pickTargetText" class="font-mono text-slate-200">165</strong> lok.</p>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <div id="pickPctText" class="font-mono text-xl font-extrabold text-emerald-300 leading-none">0%</div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-500 mt-1">celu</div>
+        </div>
+      </div>
+
+      <div class="relative mt-3 h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+        <div id="pickProgressBar" class="h-full bg-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Licznik + korekta -->
+      <div class="relative mt-3 flex items-stretch gap-2.5">
+        <div class="relative flex-1">
+          <input type="number" id="pickCountInput" min="0" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" value="0" aria-label="Liczba: lokacji"
+            class="w-full h-full bg-black/30 border border-white/10 focus:border-emerald-400 rounded-2xl pl-4 pr-3 pt-2 pb-5 text-left text-4xl font-mono font-extrabold text-white focus:outline-none transition" />
+          <span class="absolute bottom-2 left-4 text-[10px] font-semibold uppercase tracking-wider text-slate-500 pointer-events-none">lokacji • dotknij, by wpisać</span>
+        </div>
+        <button type="button" id="pickMinusBtn" title="Odejmij 1"
+          class="w-16 rounded-2xl bg-white/5 hover:bg-white/10 active:bg-rose-600 active:scale-95 border border-white/10 text-slate-300 font-mono font-bold text-xl flex items-center justify-center transition select-none">
+          −1
+        </button>
+      </div>
+
+      <!-- Duży przycisk +1 -->
+      <button type="button" id="pickPlusBtn"
+        class="relative mt-2.5 w-full h-[76px] rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 active:scale-[0.98] text-slate-950 shadow-lg shadow-emerald-500/25 transition flex items-center justify-center gap-3 select-none">
+        <span class="font-mono text-4xl font-extrabold leading-none">+1</span>
+        <span class="text-[11px] font-bold uppercase tracking-wider opacity-80 text-left leading-tight">Odbij<br>reset 5:00</span>
+      </button>
+
+      <!-- Licznik odbić (5:00 -> 0:00) -->
+      <div id="pickTimerBox" class="mt-3 rounded-2xl p-3 bg-black/25 border border-emerald-500/30 transition-all">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Licznik odbić</span>
+              <span id="pickTimerBadge" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300">OK</span>
+            </div>
+            <p id="pickTimerSubtext" class="text-[11px] text-emerald-300/90 truncate mt-0.5">Limit przestoju: 05:00</p>
+          </div>
+          <div id="pickTimerClock" class="font-mono text-3xl font-extrabold text-emerald-400 tabular-nums shrink-0">05:00</div>
+        </div>
+        <div class="mt-2 h-2 w-full bg-white/5 rounded-full overflow-hidden">
+          <div id="pickTimerBar" class="h-full bg-emerald-500 rounded-full transition-all duration-200" style="width: 100%"></div>
+        </div>
+        <div class="mt-2.5 flex items-center justify-between gap-2">
+          <span id="pickIdleText" class="text-[11px] font-mono text-slate-400 whitespace-nowrap">Przestoje: 0</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="pickTimerPauseBtn" title="Pauza / wznów"
+              class="h-9 px-3 flex items-center gap-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold transition active:scale-95">Pauza</button>
+            <button type="button" id="pickTimerResetBtn" title="Reset do 5:00"
+              class="h-9 px-3 flex items-center gap-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold transition active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 15a7 7 0 0011.9 2.4M18.4 9A7 7 0 006.5 6.6"/></svg>
+              5:00
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- Transporty (norma 19/h)                                             -->
+    <!-- =================================================================== -->
+    <section id="transCard" class="card-surface rounded-[28px] p-4 border-sky-500/20 relative overflow-hidden transition-opacity">
+      <div class="absolute -top-16 -right-16 w-40 h-40 rounded-full bg-sky-500/10 blur-3xl pointer-events-none"></div>
+
+      <div class="relative flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-2xl bg-sky-500/15 border border-sky-500/25 text-sky-300 flex items-center justify-center shrink-0"><svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7.5 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm10 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg></span>
+          <div class="min-w-0">
+            <h2 class="font-extrabold text-[15px] tracking-wide text-white uppercase leading-none">Transporty</h2>
+            <p class="text-[11px] text-slate-400 mt-1">Norma <span class="font-mono text-slate-200">19/h</span> • <span id="transTimeText" class="font-mono text-slate-200">0h 00m</span> • cel <strong id="transTargetText" class="font-mono text-slate-200">143</strong> transp.</p>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <div id="transPctText" class="font-mono text-xl font-extrabold text-sky-300 leading-none">0%</div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-500 mt-1">celu</div>
+        </div>
+      </div>
+
+      <div class="relative mt-3 h-1.5 w-full bg-white/5 rounded-full overflow-hidden">
+        <div id="transProgressBar" class="h-full bg-sky-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Licznik + korekta -->
+      <div class="relative mt-3 flex items-stretch gap-2.5">
+        <div class="relative flex-1">
+          <input type="number" id="transCountInput" min="0" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" value="0" aria-label="Liczba: transportów"
+            class="w-full h-full bg-black/30 border border-white/10 focus:border-sky-400 rounded-2xl pl-4 pr-3 pt-2 pb-5 text-left text-4xl font-mono font-extrabold text-white focus:outline-none transition" />
+          <span class="absolute bottom-2 left-4 text-[10px] font-semibold uppercase tracking-wider text-slate-500 pointer-events-none">transportów • dotknij, by wpisać</span>
+        </div>
+        <button type="button" id="transMinusBtn" title="Odejmij 1"
+          class="w-16 rounded-2xl bg-white/5 hover:bg-white/10 active:bg-rose-600 active:scale-95 border border-white/10 text-slate-300 font-mono font-bold text-xl flex items-center justify-center transition select-none">
+          −1
+        </button>
+      </div>
+
+      <!-- Duży przycisk +1 -->
+      <button type="button" id="transPlusBtn"
+        class="relative mt-2.5 w-full h-[76px] rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 active:scale-[0.98] text-slate-950 shadow-lg shadow-sky-500/25 transition flex items-center justify-center gap-3 select-none">
+        <span class="font-mono text-4xl font-extrabold leading-none">+1</span>
+        <span class="text-[11px] font-bold uppercase tracking-wider opacity-80 text-left leading-tight">Odbij<br>reset 5:00</span>
+      </button>
+
+      <!-- Licznik odbić (5:00 -> 0:00) -->
+      <div id="transTimerBox" class="mt-3 rounded-2xl p-3 bg-black/25 border border-sky-500/30 transition-all">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300">Licznik odbić</span>
+              <span id="transTimerBadge" class="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300">OK</span>
+            </div>
+            <p id="transTimerSubtext" class="text-[11px] text-emerald-300/90 truncate mt-0.5">Limit przestoju: 05:00</p>
+          </div>
+          <div id="transTimerClock" class="font-mono text-3xl font-extrabold text-emerald-400 tabular-nums shrink-0">05:00</div>
+        </div>
+        <div class="mt-2 h-2 w-full bg-white/5 rounded-full overflow-hidden">
+          <div id="transTimerBar" class="h-full bg-emerald-500 rounded-full transition-all duration-200" style="width: 100%"></div>
+        </div>
+        <div class="mt-2.5 flex items-center justify-between gap-2">
+          <span id="transIdleText" class="text-[11px] font-mono text-slate-400 whitespace-nowrap">Przestoje: 0</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="transTimerPauseBtn" title="Pauza / wznów"
+              class="h-9 px-3 flex items-center gap-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold transition active:scale-95">Pauza</button>
+            <button type="button" id="transTimerResetBtn" title="Reset do 5:00"
+              class="h-9 px-3 flex items-center gap-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 text-xs font-semibold transition active:scale-95">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 15a7 7 0 0011.9 2.4M18.4 9A7 7 0 006.5 6.6"/></svg>
+              5:00
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 3: STATYSTYKI I ANALIZA ŁĄCZONA NA DOLE                      -->
+    <!-- =================================================================== -->
+    <section class="card-surface rounded-[28px] p-4 sm:p-5 space-y-4 border-white/10">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-extrabold text-base text-white">📊 Statystyki zmiany</h2>
+          <p class="text-xs text-slate-400">Łączny wynik normatywny (Kompletacja + Transporty)</p>
+        </div>
+        <span id="workedHoursBadge" class="px-2.5 py-1 rounded-xl bg-slate-900 border border-slate-700 font-mono text-xs text-slate-300">
+          Wypracowano: 0.00h / 7.50h
+        </span>
+      </div>
+
+      <!-- Łączny pasek postępu normy w % -->
+      <div class="bg-slate-950/80 rounded-2xl p-3.5 border border-slate-800">
+        <div class="flex items-baseline justify-between mb-1.5">
+          <span class="text-xs text-slate-400">Wykonanie normy zmiany: <strong id="totalNormPctText" class="font-mono text-base text-white">0%</strong></span>
+          <span class="text-xs text-slate-400">Plan na <span id="planClockLabel" class="font-mono text-slate-200">00:00</span>: <strong id="expectedPctText" class="font-mono text-slate-200">0%</strong></span>
+        </div>
+        <div class="relative h-3.5 w-full bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+          <div id="totalNormBar" class="h-full bg-gradient-to-r from-emerald-500 via-teal-400 to-sky-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div id="expectedNormMarker" class="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_8px_#fff] transition-all duration-300" style="left: 0%"></div>
+        </div>
+        <div class="mt-2 flex flex-wrap justify-between gap-2 text-[11px] text-slate-400">
+          <span>Kompletacja: <strong id="pickShareText" class="font-mono text-emerald-300">0%</strong> normy</span>
+          <span>Transporty: <strong id="transShareText" class="font-mono text-sky-300">0%</strong> normy</span>
+        </div>
+      </div>
+
+      <!-- Kafelki podsumowujące -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Kafelek 1: Bilans łączny (Zapas / Strata) -->
+        <div id="balanceTile" class="rounded-2xl p-3.5 bg-slate-950/80 border border-emerald-500/35">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Bilans łączny</span>
+            <span id="balanceStatusBadge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300">W planie</span>
+          </div>
+          <div id="balanceMinutesText" class="mt-1.5 font-mono text-2xl font-extrabold text-emerald-400">
+            0 min
+          </div>
+          <div class="mt-1.5 text-xs text-slate-300 space-y-0.5">
+            <div>Jako lokacje: <strong id="balancePickUnitsText" class="font-mono text-white">0 lok.</strong></div>
+            <div>Jako transporty: <strong id="balanceTransUnitsText" class="font-mono text-white">0 transp.</strong></div>
+          </div>
+        </div>
+
+        <!-- Kafelek 2: Aktualne średnie tempo -->
+        <div class="rounded-2xl p-3.5 bg-slate-950/80 border border-slate-800">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Twoje średnie tempo</span>
+            <span id="overallPacePctBadge" class="font-mono text-xs font-bold text-emerald-300">0% normy</span>
+          </div>
+          <div class="mt-1.5 space-y-1">
+            <div class="flex items-baseline justify-between">
+              <span class="text-xs text-slate-400">Kompletacja:</span>
+              <span class="font-mono text-base font-bold text-emerald-400"><span id="pickPaceText">0.0</span> <span class="text-[11px] font-normal text-slate-400">lok./h</span></span>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <span class="text-xs text-slate-400">Transporty:</span>
+              <span class="font-mono text-base font-bold text-sky-400"><span id="transPaceText">0.0</span> <span class="text-[11px] font-normal text-slate-400">transp./h</span></span>
+            </div>
+          </div>
+          <div class="mt-1.5 text-[11px] text-slate-400">
+            Pozostało czystej pracy: <strong id="remainingWorkText" class="font-mono text-slate-200">7h 30m</strong>
+          </div>
+        </div>
+
+        <!-- Kafelek 3: Wymagane tempo do końca zmiany -->
+        <div id="reqPaceTile" class="rounded-2xl p-3.5 bg-slate-950/80 border border-slate-800">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Wymagane tempo do końca</div>
+          <div class="mt-1.5 space-y-1">
+            <div class="flex items-baseline justify-between">
+              <span id="reqPickLabel" class="text-xs text-slate-400">Gdy kończysz lokacje:</span>
+              <span id="reqPickPaceText" class="font-mono text-base font-bold text-emerald-400">22.0 lok./h</span>
+            </div>
+            <div class="flex items-baseline justify-between">
+              <span id="reqTransLabel" class="text-xs text-slate-400">Gdy kończysz transporty:</span>
+              <span id="reqTransPaceText" class="font-mono text-base font-bold text-sky-400">19.0 transp./h</span>
+            </div>
+          </div>
+          <div id="remainingEquivalentText" class="mt-1.5 text-[11px] text-slate-400">
+            Zostało: 165 lok. lub 143 transp.
+          </div>
+        </div>
+
+        <!-- Kafelek 4: Prognoza na koniec zmiany & Godzina 100% -->
+        <div class="rounded-2xl p-3.5 bg-slate-950/80 border border-slate-800">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Prognoza i koniec normy</div>
+          <div class="mt-1.5 flex items-baseline justify-between">
+            <span class="text-xs text-slate-400">100% normy o godz.:</span>
+            <span id="estFinishClockText" class="font-mono text-xl font-extrabold text-sky-400">--:--</span>
+          </div>
+          <div class="mt-1 flex items-baseline justify-between">
+            <span class="text-xs text-slate-400">Prognoza na koniec:</span>
+            <span id="projectedPctText" class="font-mono text-base font-bold text-white">0%</span>
+          </div>
+          <div id="estFinishSubtext" class="mt-1.5 text-[11px] text-slate-400">
+            Zacznij odbijać, aby wyliczyć
+          </div>
+        </div>
+      </div>
+
+      <!-- Kafelek 5: Rozkład godzinowy zmiany -->
+      <div class="pt-2 border-t border-slate-800/80">
+        <div class="flex items-center justify-between mb-2.5">
+          <div>
+            <h3 class="font-bold text-xs sm:text-sm text-white">📅 Rozkład godzinowy zmiany</h3>
+            <p class="text-[11px] text-slate-400">Plan narastająco wg funkcji (lok. / tr. / %) • dolna linia: Twoje wykonanie</p>
+          </div>
+        </div>
+        <div id="hourlyGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <!-- Wypełniane dynamicznie -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCJA 4: HISTORIA ZMIAN -->
+    <section class="card-surface rounded-[28px] p-4 sm:p-5 border-white/10">
+      <button type="button" id="historyToggleBtn" class="w-full flex items-center justify-between">
+        <div class="text-left">
+          <h2 class="font-extrabold text-base text-white">🗂️ Historia zmian</h2>
+          <p class="text-xs text-slate-400">Zapisuje się przy „Wyzeruj zmianę” (ostatnie 30)</p>
+        </div>
+        <span id="historyChevron" class="text-slate-400 text-sm font-mono">▼</span>
+      </button>
+      <div id="historyPanel" class="hidden mt-3 space-y-2">
+        <div id="historyList" class="space-y-2"></div>
+        <div class="flex justify-end">
+          <button type="button" id="historyClearBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">Wyczyść historię</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'normalive_dual_v1';
+      const PICK_NORM = 22;   // lokacji na godzinę
+      const TRANS_NORM = 19;  // transportów na godzinę
+      const LIMIT_SEC = 300;  // 5 minut = 300 sekund
+
+      const ALERT_REPEAT_MS = 15000; // powtarzanie alarmu co 15 s w czasie przestoju
+      const MAX_EVENTS = 4000;
+      const MAX_HISTORY = 30;
+
+      // hold: null (licznik chodzi) | 'idle' (czeka na pierwsze odbicie) | 'manual' | 'break' | 'off'
+      function freshTimer(hold) {
+        return {
+          running: !hold,
+          hold: hold || null,
+          lastResetAt: Date.now(),
+          pausedElapsedSec: 0,
+          alarmed: false,
+          idleCount: 0,
+          idleSec: 0
+        };
+      }
+
+      const defaultState = {
+        shiftStart: '22:00',
+        shiftEnd: '06:00',
+        breakMinutes: 30,
+        breakStart: '',
+        deductBreak: true, // przerwa NIE liczy się do normy (cel z 7,5 h)
+        cfgVersion: 3,
+        soundEnabled: false,
+        vibrateEnabled: false,
+        wakeLockEnabled: false,
+        bgEnabled: false,
+        simMode: false,
+        simTime: '00:00',
+        lastBackupAt: 0,
+
+        pickCount: 0,
+        transCount: 0,
+        events: [],
+        history: [],
+        activeFn: 'pick',
+        segments: [] // [{ fn, o }] — o = minuta zmiany, od której działa funkcja
+      };
+
+      const CLOCK_RE = /^\d{1,2}:\d{2}$/;
+      let state = loadState();
+      const lastAlertAt = { pick: 0, trans: 0 };
+      const warnedFlag = { pick: false, trans: false };
+
+      function cloneDefault() {
+        return {
+          ...defaultState,
+          events: [],
+          history: [],
+          segments: [{ fn: 'pick', o: 0 }],
+          pickTimer: freshTimer('idle'),
+          transTimer: freshTimer('inactive')
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return cloneDefault();
+          return normalizeState(JSON.parse(raw));
+        } catch (e) {
+          return cloneDefault();
+        }
+      }
+
+      // Uzupełnia i porządkuje stan (z localStorage albo z pliku kopii zapasowej)
+      function normalizeState(parsed) {
+        if (!parsed || typeof parsed !== 'object') return cloneDefault();
+        {
+          const base = cloneDefault();
+          const merged = {
+            ...base,
+            ...parsed,
+            pickTimer: { ...base.pickTimer, ...(parsed.pickTimer || {}) },
+            transTimer: { ...base.transTimer, ...(parsed.transTimer || {}) }
+          };
+          // Migracja: przerwa NIE liczy się do normy -> odliczana od celu
+          if ((parsed.cfgVersion || 1) < 3) {
+            merged.deductBreak = true;
+            merged.cfgVersion = 3;
+          }
+          if (!Array.isArray(merged.events)) merged.events = [];
+          if (!Array.isArray(merged.history)) merged.history = [];
+          if (merged.activeFn !== 'trans') merged.activeFn = 'pick';
+          if (!CLOCK_RE.test(merged.shiftStart)) merged.shiftStart = defaultState.shiftStart;
+          if (!CLOCK_RE.test(merged.shiftEnd)) merged.shiftEnd = defaultState.shiftEnd;
+          if (typeof merged.breakStart !== 'string' || (merged.breakStart && !CLOCK_RE.test(merged.breakStart))) merged.breakStart = '';
+          merged.pickCount = Math.max(0, Math.floor(Number(merged.pickCount) || 0));
+          merged.transCount = Math.max(0, Math.floor(Number(merged.transCount) || 0));
+          merged.events = merged.events.filter(e => e && typeof e === 'object' && Number.isFinite(e.o) && Number.isFinite(e.d));
+          merged.history = merged.history.filter(h => h && typeof h === 'object').slice(0, MAX_HISTORY).map(h => ({
+            date: Number(h.date) || 0,
+            start: CLOCK_RE.test(h.start) ? h.start : '--:--',
+            end: CLOCK_RE.test(h.end) ? h.end : '--:--',
+            pick: Math.max(0, Math.floor(Number(h.pick) || 0)),
+            trans: Math.max(0, Math.floor(Number(h.trans) || 0)),
+            pct: Math.floor(Number(h.pct) || 0),
+            idleCount: Math.max(0, Math.floor(Number(h.idleCount) || 0)),
+            idleMin: Math.max(0, Math.floor(Number(h.idleMin) || 0))
+          }));
+          if (!Array.isArray(merged.segments)) merged.segments = [];
+          merged.segments = merged.segments.filter(g => g && (g.fn === 'pick' || g.fn === 'trans') && Number.isFinite(g.o));
+          if (!merged.segments.length) merged.segments = [{ fn: merged.activeFn, o: 0 }];
+          merged.segments = merged.segments.map(g => ({ fn: g.fn, o: Math.max(0, Math.round(g.o)) })).sort((a, b) => a.o - b.o);
+          merged.segments[0].o = 0;
+          // sąsiednie odcinki tej samej funkcji / o tej samej minucie -> jeden
+          merged.segments = merged.segments.reduce((acc, g) => {
+            const last = acc[acc.length - 1];
+            if (!last) acc.push(g);
+            else if (g.o <= last.o) { last.fn = g.fn; if (acc.length > 1 && acc[acc.length - 2].fn === g.fn) acc.pop(); }
+            else if (g.fn !== last.fn) acc.push(g);
+            return acc;
+          }, []);
+          merged.activeFn = merged.segments[merged.segments.length - 1].fn;
+          // Nieaktywna funkcja nie odlicza przestoju
+          const inKey = merged.activeFn === 'pick' ? 'transTimer' : 'pickTimer';
+          merged[inKey] = { ...merged[inKey], running: false, hold: 'inactive', alarmed: false };
+          // Stara wersja: zatrzymany licznik bez powodu = pauza ręczna
+          ['pickTimer', 'transTimer'].forEach(k => {
+            if (!merged[k].running && !merged[k].hold) merged[k].hold = 'manual';
+            if (merged[k].running) merged[k].hold = null;
+          });
+          return merged;
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignoruj ograniczenia localStorage
+        }
+      }
+
+      // Toast; opcjonalnie z przyciskiem akcji (np. „Cofnij”, „Odśwież”)
+      let toastAction = null;
+      function hideToast() {
+        const el = document.getElementById('toastEl');
+        if (el) el.classList.add('hidden');
+        toastAction = null;
+        undoSnap = null; // „Cofnij” działa tylko, póki toast jest widoczny
+      }
+      function showToast(text, opts) {
+        const el = document.getElementById('toastEl');
+        if (!el) return;
+        const o = opts || {};
+        document.getElementById('toastText').textContent = text;
+        const btn = document.getElementById('toastActionBtn');
+        if (!o.keepUndo) undoSnap = null;
+        toastAction = o.onAction || null;
+        btn.textContent = o.action || '';
+        btn.classList.toggle('hidden', !o.action);
+        el.classList.remove('hidden');
+        clearTimeout(el._t);
+        el._t = setTimeout(hideToast, o.ms || (o.action ? 6000 : 2200));
+      }
+
+      // =====================================================================
+      // COFNIJ — migawka stanu przed akcją, przywracana przyciskiem w toaście
+      // =====================================================================
+      // Ustawienia tego urządzenia (dźwięk, tło, ekran, symulacja) zostają bez zmian.
+      const DEVICE_KEYS = ['soundEnabled', 'vibrateEnabled', 'wakeLockEnabled', 'bgEnabled', 'simMode', 'simTime', 'lastBackupAt'];
+      let undoSnap = null;
+      function snapshot() { return JSON.stringify(state); }
+      function offerUndo(text, snap) {
+        showToast(text, { action: 'Cofnij', onAction: doUndo, ms: 6000 });
+        undoSnap = snap;
+      }
+      function doUndo() {
+        if (!undoSnap) return;
+        const prev = JSON.parse(undoSnap);
+        DEVICE_KEYS.forEach(k => { prev[k] = state[k]; });
+        state = prev;
+        undoSnap = null;
+        warnedFlag.pick = warnedFlag.trans = false;
+        lastAlertAt.pick = lastAlertAt.trans = 0;
+        saveState();
+        refreshEverything();
+        showToast('Cofnięto');
+      }
+
+      // =====================================================================
+      // DŹWIĘK, WIBRACJE, BLOKADA WYGASZANIA EKRANU
+      // =====================================================================
+      // Jeden współdzielony AudioContext, odblokowany pierwszym dotknięciem
+      // (przeglądarki mobilne wyciszają dźwięk uruchomiony bez gestu).
+      let audioCtx = null;
+      function getAudioCtx() {
+        if (audioCtx) return audioCtx;
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        try { audioCtx = new AC(); } catch (e) { audioCtx = null; }
+        return audioCtx;
+      }
+      function unlockAudio() {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+        // Cichy "pusty" dźwięk odblokowuje audio na iOS
+        try {
+          const b = ctx.createBuffer(1, 1, 22050);
+          const src = ctx.createBufferSource();
+          src.buffer = b;
+          src.connect(ctx.destination);
+          src.start(0);
+        } catch (e) {}
+      }
+
+      function beep(freq, startAt, dur, vol) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(freq, startAt);
+        gain.gain.setValueAtTime(vol, startAt);
+        gain.gain.exponentialRampToValueAtTime(0.001, startAt + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startAt);
+        osc.stop(startAt + dur + 0.02);
+      }
+
+      // kind: 'alarm' (przestój) | 'warn' (zostało < 1 min) | 'test'
+      function signal(kind) {
+        // Odtwarzacz <audio> gra mimo przełącznika wyciszenia na iPhonie i w tle
+        if (state.soundEnabled && alarmEl && (state.bgEnabled || IS_IOS) && playThroughPlayer(kind === 'warn' ? warnEl : alarmEl)) {
+          // zagrane przez odtwarzacz
+        } else if (state.soundEnabled) {
+          try {
+            const ctx = getAudioCtx();
+            if (ctx) {
+              if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+              const t = ctx.currentTime + 0.02;
+              if (kind === 'warn') {
+                beep(660, t, 0.25, 0.08);
+              } else {
+                beep(880, t, 0.18, 0.14);
+                beep(880, t + 0.28, 0.18, 0.14);
+                beep(1180, t + 0.56, 0.35, 0.16);
+              }
+            }
+          } catch (e) {}
+        }
+        if (state.vibrateEnabled && navigator.vibrate) {
+          try {
+            navigator.vibrate(kind === 'warn' ? 200 : [400, 150, 400, 150, 700]);
+          } catch (e) {}
+        }
+      }
+
+      // Generowanie krótkich plików WAV w pamięci (bez zewnętrznych plików)
+      function makeWavUrl(sampleRate, seconds, fn) {
+        const n = Math.floor(sampleRate * seconds);
+        const buf = new ArrayBuffer(44 + n * 2);
+        const v = new DataView(buf);
+        const w = (o, str) => { for (let i = 0; i < str.length; i++) v.setUint8(o + i, str.charCodeAt(i)); };
+        w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+        v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+        v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true);
+        v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+        for (let i = 0; i < n; i++) {
+          const x = Math.max(-1, Math.min(1, fn(i / sampleRate)));
+          v.setInt16(44 + i * 2, x * 32767, true);
+        }
+        return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+      }
+
+      const IS_IOS = /iP(hone|ad|od)/.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      let keepAliveEl = null;
+      let alarmEl = null;
+      let warnEl = null;
+      let keepAliveUrl = '', alarmUrl = '', warnUrl = '';
+      function ensureAudioEls() {
+        if (alarmEl) return;
+        // Podtrzymanie: ton 30 Hz o bardzo małej głośności — telefon go nie odtworzy,
+        // ale przeglądarka uznaje kartę za "grającą" i nie usypia liczników.
+        keepAliveUrl = makeWavUrl(8000, 2, t => 0.003 * Math.sin(2 * Math.PI * 30 * t));
+        const tone = (t, a, b, f) => (t >= a && t < b) ? 0.55 * Math.sign(Math.sin(2 * Math.PI * f * t)) * Math.min(1, (b - t) * 40) : 0;
+        alarmUrl = makeWavUrl(22050, 1.0, t => tone(t, 0, 0.18, 880) + tone(t, 0.28, 0.46, 880) + tone(t, 0.56, 0.91, 1180));
+        warnUrl = makeWavUrl(22050, 0.3, t => tone(t, 0, 0.25, 660) * 0.5);
+        // Jeden odtwarzacz na wszystko: iOS przy zablokowanym ekranie pozwala grać
+        // tylko elementowi, który już gra — dlatego alarm podmienia źródło tego samego elementu.
+        keepAliveEl = new Audio(keepAliveUrl);
+        keepAliveEl.loop = true;
+        keepAliveEl.setAttribute('playsinline', '');
+        keepAliveEl.addEventListener('ended', () => {
+          if (keepAliveEl.src !== keepAliveUrl) {
+            keepAliveEl.src = keepAliveUrl;
+            keepAliveEl.loop = true;
+            if (state.bgEnabled) keepAliveEl.play().catch(() => {});
+          }
+        });
+        alarmEl = alarmUrl;
+        warnEl = warnUrl;
+      }
+
+      function playThroughPlayer(url) {
+        if (!keepAliveEl) return false;
+        try {
+          keepAliveEl.loop = false;
+          keepAliveEl.src = url;
+          keepAliveEl.play().catch(() => {});
+          return true;
+        } catch (e) { return false; }
+      }
+
+      function startBackground() {
+        if (!state.bgEnabled) return;
+        ensureAudioEls();
+        // iOS: dźwięk ma grać także przy przełączniku wyciszenia i w tle
+        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+        if (keepAliveEl.src !== keepAliveUrl) { keepAliveEl.src = keepAliveUrl; keepAliveEl.loop = true; }
+        keepAliveEl.play().catch(() => {});
+        if ('mediaSession' in navigator) {
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({ title: 'NormaLive — liczniki odbić', artist: 'Działa w tle' });
+            navigator.mediaSession.setActionHandler('play', () => keepAliveEl.play().catch(() => {}));
+            navigator.mediaSession.setActionHandler('pause', () => {});
+          } catch (e) {}
+        }
+      }
+      function stopBackground() {
+        if (keepAliveEl) { keepAliveEl.pause(); keepAliveEl.currentTime = 0; }
+      }
+
+      let wakeLock = null;
+      async function applyWakeLock() {
+        if (!('wakeLock' in navigator)) return;
+        try {
+          if (state.wakeLockEnabled && document.visibilityState === 'visible') {
+            if (!wakeLock) {
+              wakeLock = await navigator.wakeLock.request('screen');
+              wakeLock.addEventListener('release', () => { wakeLock = null; });
+            }
+          } else if (wakeLock) {
+            await wakeLock.release();
+            wakeLock = null;
+          }
+        } catch (e) {
+          wakeLock = null;
+        }
+      }
+
+      // =====================================================================
+      // FAZA ZMIANY (czas rzeczywisty): praca / przerwa / poza zmianą
+      // =====================================================================
+      function realClockMins() {
+        const n = new Date();
+        return n.getHours() * 60 + n.getMinutes() + n.getSeconds() / 60;
+      }
+
+      function getPhase() {
+        const start = parseTimeToMins(state.shiftStart);
+        const len = getShiftLengthMins();
+        const off = ((realClockMins() - start) % 1440 + 1440) % 1440;
+        if (off >= len) return 'off';
+        const w = getBreakWindow();
+        if (w && off >= w.bStart && off < w.bEnd) return 'break';
+        return 'work';
+      }
+
+      // Dolicza bieżący przestój (czas ponad 5 min) do statystyk licznika
+      function settleIdle(t, untilMs) {
+        if (!t.running) return;
+        const end = untilMs != null ? Math.max(untilMs, t.lastResetAt || 0) : Date.now();
+        const elapsed = Math.max(0, Math.floor((end - (t.lastResetAt || end)) / 1000));
+        if (elapsed > LIMIT_SEC) {
+          t.idleSec = (t.idleSec || 0) + (elapsed - LIMIT_SEC);
+          if (!t.alarmed) { t.alarmed = true; t.idleCount = (t.idleCount || 0) + 1; }
+        }
+      }
+
+      // Ostatnie wystąpienie danej godziny (dziś lub wczoraj), w ms
+      function lastOccurrenceMs(clockStr, extraMins) {
+        const mins = parseTimeToMins(clockStr) + (extraMins || 0);
+        const now = new Date();
+        const d = new Date(now);
+        d.setHours(0, 0, 0, 0);
+        let ms = d.getTime() + mins * 60000;
+        while (ms > now.getTime()) ms -= 86400000;
+        return ms;
+      }
+
+      function autoPhaseCheck() {
+        const phase = getPhase();
+        let changed = false;
+        let msg = '';
+        ['pickTimer', 'transTimer'].forEach(key => {
+          const t = state[key];
+          const p = key === 'pickTimer' ? 'pick' : 'trans';
+          if (p !== state.activeFn) return; // nieaktywna funkcja czeka
+          if (phase !== 'work') {
+            if (t.running) {
+              // Przestój liczony tylko do początku przerwy / końca zmiany
+              settleIdle(t, phase === 'break' ? lastOccurrenceMs(state.breakStart) : lastOccurrenceMs(state.shiftEnd));
+              Object.assign(t, { running: false, hold: phase, pausedElapsedSec: 0, alarmed: false });
+              warnedFlag[p] = false;
+              changed = true;
+              msg = phase === 'break' ? 'Przerwa — liczniki odbić wstrzymane' : 'Koniec zmiany — liczniki wstrzymane';
+            } else if (t.hold === 'idle' && phase === 'off') {
+              t.hold = 'off'; changed = true;
+            }
+          } else {
+            // Ekran był zgaszony przez całą przerwę? Nie licz jej jako przestoju.
+            const bLenNow = Math.max(0, Math.min(Number(state.breakMinutes) || 0, getShiftLengthMins() - 1));
+            if (t.running && state.breakStart && bLenNow > 0) {
+              const bEndMs = lastOccurrenceMs(state.breakStart, bLenNow);
+              const bStartMs = bEndMs - bLenNow * 60000;
+              if (t.lastResetAt < bStartMs && Date.now() - bEndMs < 6 * 3600000) {
+                settleIdle(t, bStartMs);
+                Object.assign(t, { lastResetAt: bEndMs, alarmed: false });
+                warnedFlag[p] = false;
+                changed = true;
+              }
+            }
+            if (t.hold === 'break') {
+              Object.assign(t, { running: true, hold: null, lastResetAt: Date.now(), pausedElapsedSec: 0, alarmed: false });
+              changed = true;
+              msg = 'Koniec przerwy — liczniki ruszyły od 05:00';
+            } else if (t.hold === 'off') {
+              Object.assign(t, { hold: 'idle', pausedElapsedSec: 0 });
+              changed = true;
+            }
+          }
+        });
+        if (changed) {
+          saveState();
+          if (msg) showToast(msg);
+        }
+      }
+
+      // =====================================================================
+      // LOGIKA LICZNIKÓW ODBIĆ (5:00 -> 0:00 -> PRZESTÓJ +00:00)
+      // =====================================================================
+      function getTimerElapsedSec(timerObj) {
+        if (!timerObj.running) {
+          return Math.max(0, Math.floor(timerObj.pausedElapsedSec || 0));
+        }
+        return Math.max(0, Math.floor((Date.now() - (timerObj.lastResetAt || Date.now())) / 1000));
+      }
+
+      function resetTimer(key, silent) {
+        const t = state[key];
+        const p = key === 'pickTimer' ? 'pick' : 'trans';
+        settleIdle(t);
+        const phase = getPhase();
+        if (p !== state.activeFn) {
+          Object.assign(t, { running: false, hold: 'inactive', pausedElapsedSec: 0, alarmed: false });
+        } else if (phase === 'work') {
+          Object.assign(t, { running: true, hold: null, lastResetAt: Date.now(), pausedElapsedSec: 0, alarmed: false });
+        } else {
+          // Odbicie w przerwie / poza zmianą liczy się, ale licznik czeka
+          Object.assign(t, { running: false, hold: phase, pausedElapsedSec: 0, alarmed: false });
+        }
+        warnedFlag[p] = false;
+        lastAlertAt[p] = 0;
+        saveState();
+        renderTimers();
+        if (!silent) {
+          showToast(key === 'pickTimer' ? 'Kompletacja: licznik zresetowany do 05:00' : 'Transporty: licznik zresetowany do 05:00');
+        }
+      }
+
+      function toggleTimerPause(key) {
+        const t = state[key];
+        if (t.running) {
+          settleIdle(t);
+          t.pausedElapsedSec = Math.min(getTimerElapsedSec(t), LIMIT_SEC);
+          t.running = false;
+          t.hold = 'manual';
+          showToast('Licznik odbić wstrzymany');
+        } else {
+          if (t.hold === 'inactive') { showToast('Ta funkcja jest nieaktywna — przełącz u góry'); return; }
+          const phase = getPhase();
+          if (phase === 'break') { showToast('Trwa przerwa — licznik ruszy sam po przerwie'); return; }
+          if (phase === 'off') { showToast('Poza godzinami zmiany'); return; }
+          const alreadyElapsed = t.hold === 'manual' ? (t.pausedElapsedSec || 0) : 0;
+          t.lastResetAt = Date.now() - alreadyElapsed * 1000;
+          t.running = true;
+          t.hold = null;
+          showToast('Licznik odbić wznowiony');
+        }
+        saveState();
+        renderTimers();
+      }
+
+      function formatMMSS(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const mm = Math.floor(s / 60);
+        const ss = s % 60;
+        return `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+      }
+
+      const ICON_PAUSE = '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+      const ICON_PLAY = '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M7 5.5v13a1 1 0 001.5.86l11-6.5a1 1 0 000-1.72l-11-6.5A1 1 0 007 5.5z"/></svg>';
+
+      const HOLD_TEXT = {
+        idle: ['Start', 'Odbij +1, aby uruchomić licznik'],
+        manual: ['Pauza', 'Odliczanie wstrzymane ręcznie'],
+        break: ['Przerwa', 'Przerwa — ruszy samo po przerwie'],
+        off: ['Poza zmianą', 'Licznik czeka na start zmiany'],
+        inactive: ['Nieaktywna', 'Pracujesz teraz na drugiej funkcji']
+      };
+
+      function renderSingleTimer(prefix, timerObj, defaultAccent) {
+        const elapsed = getTimerElapsedSec(timerObj);
+        const remaining = LIMIT_SEC - elapsed; // dodatnie: odliczanie w dół; ujemne: przestój!
+
+        const boxEl = document.getElementById(`${prefix}TimerBox`);
+        const badgeEl = document.getElementById(`${prefix}TimerBadge`);
+        const subEl = document.getElementById(`${prefix}TimerSubtext`);
+        const clockEl = document.getElementById(`${prefix}TimerClock`);
+        const barEl = document.getElementById(`${prefix}TimerBar`);
+        const pauseBtn = document.getElementById(`${prefix}TimerPauseBtn`);
+        const idleEl = document.getElementById(`${prefix}IdleText`);
+
+        // Statystyka przestojów (z bieżącym przestojem włącznie)
+        const liveIdle = timerObj.running && remaining < 0 ? -remaining : 0;
+        const idleMin = Math.round(((timerObj.idleSec || 0) + liveIdle) / 60);
+        idleEl.textContent = `Przestoje: ${timerObj.idleCount || 0} (${idleMin}m)`;
+        idleEl.className = (timerObj.idleCount || 0) > 0
+          ? 'text-[11px] font-mono text-rose-300 whitespace-nowrap'
+          : 'text-[11px] font-mono text-slate-400 whitespace-nowrap';
+
+        pauseBtn.innerHTML = timerObj.running ? ICON_PAUSE + 'Pauza' : ICON_PLAY + 'Wznów';
+
+        if (!timerObj.running) {
+          const [badge, sub] = HOLD_TEXT[timerObj.hold] || HOLD_TEXT.manual;
+          boxEl.className = 'mt-3 rounded-2xl p-3 bg-black/25 border border-white/10 transition-all';
+          badgeEl.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-slate-800 text-slate-300';
+          badgeEl.textContent = badge;
+          subEl.className = 'text-[11px] text-slate-400 truncate mt-0.5';
+          subEl.textContent = sub;
+          clockEl.className = 'font-mono text-3xl font-extrabold text-slate-400 tabular-nums shrink-0';
+          clockEl.textContent = formatMMSS(Math.max(0, remaining));
+          barEl.className = 'h-full bg-slate-500 rounded-full transition-all duration-200';
+          barEl.style.width = `${Math.max(0, Math.min(100, (remaining / LIMIT_SEC) * 100))}%`;
+          return;
+        }
+
+        if (remaining <= 0) {
+          // PRZESTÓJ!
+          const overtime = Math.abs(remaining);
+          boxEl.className = 'mt-3 rounded-2xl p-3 bg-rose-950/60 border border-rose-500 alarm-glow transition-all';
+          badgeEl.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-rose-500 text-white animate-pulse';
+          badgeEl.textContent = 'PRZESTÓJ!';
+          subEl.className = 'text-[11px] text-rose-200 font-bold truncate mt-0.5';
+          subEl.textContent = `Ponad 5 min — odbij +1!`;
+          clockEl.className = 'font-mono text-3xl font-extrabold text-rose-400 tabular-nums shrink-0 animate-pulse';
+          clockEl.textContent = `+${formatMMSS(overtime)}`;
+          barEl.className = 'h-full bg-rose-500 rounded-full transition-all duration-200';
+          barEl.style.width = '100%';
+
+          if (!timerObj.alarmed) {
+            timerObj.alarmed = true;
+            timerObj.idleCount = (timerObj.idleCount || 0) + 1;
+            saveState();
+          }
+          const nowMs = Date.now();
+          if (nowMs - lastAlertAt[prefix] >= ALERT_REPEAT_MS) {
+            lastAlertAt[prefix] = nowMs;
+            signal('alarm');
+          }
+        } else if (remaining < 60) {
+          // Poniżej 1:00 -> ostrzegawczy pomarańczowy
+          boxEl.className = 'mt-3 rounded-2xl p-3 bg-amber-950/40 border border-amber-500/70 transition-all';
+          badgeEl.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-amber-500/25 text-amber-300';
+          badgeEl.textContent = 'Uwaga < 1m';
+          subEl.className = 'text-[11px] text-amber-300 font-semibold truncate mt-0.5';
+          subEl.textContent = 'Zbliża się 5 min — zrób odbicie!';
+          clockEl.className = 'font-mono text-3xl font-extrabold text-amber-400 tabular-nums shrink-0';
+          clockEl.textContent = formatMMSS(remaining);
+          barEl.className = 'h-full bg-amber-400 rounded-full transition-all duration-200';
+          barEl.style.width = `${(remaining / LIMIT_SEC) * 100}%`;
+          if (!warnedFlag[prefix]) {
+            warnedFlag[prefix] = true;
+            signal('warn');
+          }
+        } else {
+          // Bezpiecznie (zielony)
+          const borderClass = defaultAccent === 'sky' ? 'border-sky-500/30' : 'border-emerald-500/30';
+          boxEl.className = `mt-3 rounded-2xl p-3 bg-black/25 border ${borderClass} transition-all`;
+          badgeEl.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300';
+          badgeEl.textContent = 'W normie';
+          subEl.className = 'text-[11px] text-emerald-300/90 truncate mt-0.5';
+          subEl.textContent = 'Limit przestoju: 05:00';
+          clockEl.className = 'font-mono text-3xl font-extrabold text-emerald-400 tabular-nums shrink-0';
+          clockEl.textContent = formatMMSS(remaining);
+          barEl.className = 'h-full bg-emerald-500 rounded-full transition-all duration-200';
+          barEl.style.width = `${(remaining / LIMIT_SEC) * 100}%`;
+        }
+      }
+
+      function renderTimers() {
+        renderSingleTimer('pick', state.pickTimer, 'emerald');
+        renderSingleTimer('trans', state.transTimer, 'sky');
+      }
+
+      // =====================================================================
+      // FUNKCJA (Kompletacja / Transporty) — odcinki czasu zmiany
+      // =====================================================================
+      const FN_NAME = { pick: 'Kompletacja', trans: 'Transporty' };
+
+      function realShiftOffset() {
+        const start = parseTimeToMins(state.shiftStart);
+        const len = getShiftLengthMins();
+        const off = ((realClockMins() - start) % 1440 + 1440) % 1440;
+        return off > len + 180 ? 0 : Math.min(off, len); // przed startem = 0
+      }
+
+      // Minuty czystej pracy w danej funkcji od startu zmiany do minuty `upTo`.
+      // Po `nowOff` przyjmuje, że zostajesz na aktywnej funkcji (do planu i celu).
+      function fnWorkMins(fn, upTo, nowOff) {
+        const segs = state.segments.length ? state.segments : [{ fn: state.activeFn, o: 0 }];
+        let total = 0;
+        for (let i = 0; i < segs.length; i++) {
+          const a = segs[i].o;
+          let b = i + 1 < segs.length ? segs[i + 1].o : Infinity;
+          if (segs[i].fn !== fn) continue;
+          b = Math.min(b, upTo);
+          if (b > a) total += getEffectiveWorkMins(b) - getEffectiveWorkMins(a);
+        }
+        return total;
+      }
+
+      function switchFn(fn, viaTap) {
+        if (fn === state.activeFn) return;
+        const off = realShiftOffset();
+        const last = state.segments[state.segments.length - 1];
+        if (!last || off <= last.o + 0.5) {
+          // zmiana w tej samej chwili co poprzednia (lub przed zmianą) — nadpisz
+          if (last) last.fn = fn; else state.segments.push({ fn, o: 0 });
+          if (state.segments.length > 1 && state.segments[state.segments.length - 2].fn === fn) state.segments.pop();
+        } else {
+          state.segments.push({ fn, o: Math.round(off) }); // pełna minuta
+        }
+        applyActiveFn(fn);
+        saveState();
+        showToast(viaTap ? `Przełączono na: ${FN_NAME[fn]}` : `Funkcja: ${FN_NAME[fn]} od ${getCurrentClockReal()}`);
+      }
+
+      // Liczniki odbić przy zmianie aktywnej funkcji: stara czeka, nowa rusza od 05:00
+      function applyActiveFn(fn) {
+        const oldKey = state.activeFn === 'pick' ? 'pickTimer' : 'transTimer';
+        const newKey = fn === 'pick' ? 'pickTimer' : 'transTimer';
+        settleIdle(state[oldKey]);
+        Object.assign(state[oldKey], { running: false, hold: 'inactive', pausedElapsedSec: 0, alarmed: false });
+        state.activeFn = fn;
+        const phase = getPhase();
+        if (phase === 'work') {
+          Object.assign(state[newKey], { running: true, hold: null, lastResetAt: Date.now(), pausedElapsedSec: 0, alarmed: false });
+        } else {
+          Object.assign(state[newKey], { running: false, hold: phase, pausedElapsedSec: 0, alarmed: false });
+        }
+        warnedFlag.pick = warnedFlag.trans = false;
+        lastAlertAt.pick = lastAlertAt.trans = 0;
+      }
+
+      // =====================================================================
+      // KOREKTA ODCINKÓW (godzina przełączenia funkcji)
+      // =====================================================================
+      function renderSegEditor() {
+        const box = document.getElementById('segEditor');
+        if (!box || box.classList.contains('hidden')) return;
+        const list = document.getElementById('segList');
+        list.innerHTML = '';
+        const startM = parseTimeToMins(state.shiftStart);
+        const n = state.segments.length;
+        state.segments.forEach((sg, i) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center gap-2 rounded-xl p-2 bg-slate-950/75 border border-slate-800';
+          const dot = sg.fn === 'pick' ? 'bg-emerald-400' : 'bg-sky-400';
+          const nowTag = i === n - 1 ? ' <span class="text-[10px] font-semibold text-slate-400">(teraz)</span>' : '';
+          let html = `<span class="w-2.5 h-2.5 rounded-full ${dot} shrink-0"></span>
+            <span class="text-xs font-bold text-white min-w-0 flex-1 truncate">${FN_NAME[sg.fn]}${nowTag}</span>`;
+          if (i === 0) {
+            html += `<span class="text-[11px] text-slate-400">od startu <span class="font-mono text-slate-200">${state.shiftStart}</span></span>`;
+          } else {
+            html += `<input type="time" data-seg-time="${i}" value="${formatMinsToClock(startM + sg.o)}" aria-label="Start odcinka ${FN_NAME[sg.fn]}"
+                class="w-[104px] bg-slate-900 border border-slate-700 rounded-xl px-2 py-1 text-sm font-mono text-white focus:outline-none focus:border-emerald-500" />
+              <button type="button" data-seg-save="${i}" class="hidden h-9 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold active:scale-95">Zapisz</button>
+              <button type="button" data-seg-del="${i}" title="Usuń ten odcinek" class="h-9 w-9 shrink-0 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-300 text-xs font-bold active:scale-95">✕</button>`;
+          }
+          row.innerHTML = html;
+          list.appendChild(row);
+        });
+        if (n === 1) {
+          const p = document.createElement('p');
+          p.className = 'text-[11px] text-slate-500';
+          p.textContent = 'Brak przełączeń na tej zmianie — przełącz funkcję u góry, a odcinek pojawi się tutaj.';
+          list.appendChild(p);
+        }
+      }
+
+      // Zmiana godziny startu odcinka i (zwraca komunikat błędu albo '')
+      function setSegmentClock(i, clockStr) {
+        const segs = state.segments;
+        if (i <= 0 || i >= segs.length || !/^\d{1,2}:\d{2}$/.test(clockStr || '')) return 'Podaj godzinę';
+        const startM = parseTimeToMins(state.shiftStart);
+        const len = getShiftLengthMins();
+        const off = ((parseTimeToMins(clockStr) - startM) % 1440 + 1440) % 1440;
+        if (off >= len) return 'Ta godzina jest poza zmianą';
+        if (off <= segs[i - 1].o) return `Musi być po ${formatMinsToClock(startM + segs[i - 1].o)} (start poprzedniego odcinka)`;
+        if (i + 1 < segs.length && off >= segs[i + 1].o) return `Musi być przed ${formatMinsToClock(startM + segs[i + 1].o)} (start następnego odcinka)`;
+        if (i + 1 === segs.length && off > Math.ceil(realShiftOffset())) return 'Nie może być później niż teraz';
+        segs[i].o = Math.round(off);
+        return '';
+      }
+
+      // Usunięcie odcinka i: sąsiednie odcinki tej samej funkcji łączą się
+      function deleteSegment(i) {
+        const segs = state.segments;
+        if (i <= 0 || i >= segs.length) return;
+        segs.splice(i, 1);
+        if (i < segs.length && segs[i].fn === segs[i - 1].fn) segs.splice(i, 1);
+        const lastFn = segs[segs.length - 1].fn;
+        if (lastFn !== state.activeFn) applyActiveFn(lastFn);
+      }
+
+      // =====================================================================
+      // KOPIA ZAPASOWA (eksport / import JSON)
+      // =====================================================================
+      function pad2(n) { return String(n).padStart(2, '0'); }
+      function fmtDateTime(ms) {
+        const d = new Date(ms);
+        return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+      }
+
+      function updateBackupInfo() {
+        const el = document.getElementById('backupInfoText');
+        if (el) el.textContent = state.lastBackupAt ? `ostatnia: ${fmtDateTime(state.lastBackupAt)}` : 'jeszcze nie zrobiona';
+      }
+
+      function markBackupDone() {
+        state.lastBackupAt = Date.now();
+        saveState();
+        updateBackupInfo();
+        showToast('Kopia zapasowa zapisana');
+      }
+
+      function exportBackup() {
+        const d = new Date();
+        const name = `normalive-${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}-${pad2(d.getHours())}${pad2(d.getMinutes())}.json`;
+        const json = JSON.stringify({ app: 'normalive', format: 1, exportedAt: d.toISOString(), state }, null, 1);
+        const blob = new Blob([json], { type: 'application/json' });
+        // iPhone: arkusz udostępniania („Zachowaj w Plikach”) działa też w aplikacji z ekranu początkowego
+        let file = null;
+        try { file = new File([blob], name, { type: 'application/json' }); } catch (e) {}
+        if (IS_IOS && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: 'NormaLive — kopia zapasowa' })
+            .then(markBackupDone)
+            .catch(err => { if (!err || err.name !== 'AbortError') showToast('Nie udało się udostępnić pliku'); });
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        markBackupDone();
+      }
+
+      // Zwraca komunikat błędu albo '' (sukces, z możliwością cofnięcia)
+      function importBackupText(text) {
+        let data;
+        try { data = JSON.parse(text); } catch (e) { return 'To nie jest poprawny plik JSON'; }
+        const st = data && data.app === 'normalive' && data.state ? data.state
+          : (data && typeof data === 'object' && 'shiftStart' in data && 'segments' in data ? data : null);
+        if (!st || typeof st !== 'object' || Array.isArray(st)) return 'Ten plik nie jest kopią NormaLive';
+        const snap = snapshot();
+        const keep = {};
+        DEVICE_KEYS.forEach(k => { keep[k] = state[k]; });
+        const next = normalizeState(st);
+        Object.assign(next, keep);
+        // Liczniki odbić startują od nowa (bez „przestoju” za czas, gdy kopia leżała w pliku)
+        const phase = getPhaseFor(next);
+        ['pick', 'trans'].forEach(fn => {
+          const key = fn + 'Timer';
+          const hold = fn !== next.activeFn ? 'inactive' : (phase === 'work' ? 'idle' : phase);
+          next[key] = { ...freshTimer(hold), idleCount: next[key].idleCount || 0, idleSec: next[key].idleSec || 0 };
+        });
+        state = next;
+        warnedFlag.pick = warnedFlag.trans = false;
+        lastAlertAt.pick = lastAlertAt.trans = 0;
+        saveState();
+        refreshEverything();
+        offerUndo(`Zaimportowano: ${state.pickCount} lok., ${state.transCount} tr., historia ${state.history.length}`, snap);
+        return '';
+      }
+
+      // Faza zmiany dla podanego stanu (import przed podmianą `state`)
+      function getPhaseFor(st) {
+        const cur = state;
+        state = st;
+        try { return getPhase(); } finally { state = cur; }
+      }
+
+      function refreshEverything() {
+        syncControls();
+        renderTimers();
+        renderAll();
+        renderHistory();
+        renderSegEditor();
+        updateBackupInfo();
+      }
+
+      function getCurrentClockReal() {
+        const n = new Date();
+        return `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`;
+      }
+
+      function renderFnSwitch() {
+        document.querySelectorAll('.fn-btn').forEach(btn => {
+          const fn = btn.getAttribute('data-fn');
+          const on = fn === state.activeFn;
+          btn.className = 'fn-btn h-9 rounded-xl text-xs font-bold uppercase tracking-wide transition ' + (on
+            ? (fn === 'pick' ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/30' : 'bg-sky-500 text-slate-950 shadow-md shadow-sky-500/30')
+            : 'text-slate-400');
+        });
+        // Aktywna karta na górze, nieaktywna przygaszona
+        const act = document.getElementById(state.activeFn + 'Card');
+        const other = document.getElementById((state.activeFn === 'pick' ? 'trans' : 'pick') + 'Card');
+        if (act.nextElementSibling !== other) act.parentNode.insertBefore(act, other);
+        act.style.opacity = '1';
+        other.style.opacity = '0.6';
+        // Opis odcinków
+        const parts = state.segments.map(sg => `${FN_NAME[sg.fn]} ${formatMinsToClock(parseTimeToMins(state.shiftStart) + sg.o)}`);
+        document.getElementById('fnInfoText').textContent = parts.length > 1
+          ? 'Odcinki: ' + parts.join(' → ')
+          : `Funkcja: ${FN_NAME[state.activeFn]} od startu zmiany`;
+      }
+
+      // =====================================================================
+      // DZIENNIK ODBIĆ (do wykonania godzina po godzinie)
+      // =====================================================================
+      function logEvent(kind, delta) {
+        if (!delta) return;
+        const start = parseTimeToMins(state.shiftStart);
+        const len = getShiftLengthMins();
+        let off = ((realClockMins() - start) % 1440 + 1440) % 1440;
+        if (off > len + 180) off = 0; // przed startem zmiany -> licz do pierwszej godziny
+        state.events.push({ t: Date.now(), k: kind, d: delta, o: Math.round(off * 10) / 10 });
+        if (state.events.length > MAX_EVENTS) state.events = state.events.slice(-MAX_EVENTS);
+      }
+
+      function actualNormHoursUpTo(offMins) {
+        let h = 0;
+        for (const e of state.events) {
+          if (e.o <= offMins) h += e.d / (e.k === 'pick' ? PICK_NORM : TRANS_NORM);
+        }
+        return h;
+      }
+
+      // =====================================================================
+      // HISTORIA ZMIAN
+      // =====================================================================
+      function renderHistory() {
+        const list = document.getElementById('historyList');
+        list.innerHTML = '';
+        if (!state.history.length) {
+          list.innerHTML = '<p class="text-xs text-slate-500">Brak zapisanych zmian.</p>';
+          return;
+        }
+        state.history.forEach(h => {
+          const d = new Date(h.date);
+          const dateStr = `${String(d.getDate()).padStart(2, '0')}.${String(d.getMonth() + 1).padStart(2, '0')}`;
+          const pctCls = h.pct >= 100 ? 'text-emerald-400' : 'text-amber-400';
+          const row = document.createElement('div');
+          row.className = 'rounded-xl p-2.5 bg-slate-950/75 border border-slate-800 text-xs';
+          row.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-slate-300">${dateStr} • ${h.start}–${h.end}</span>
+              <span class="font-mono font-extrabold ${pctCls}">${h.pct}%</span>
+            </div>
+            <div class="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 font-mono text-[11px] text-slate-400">
+              <span class="text-emerald-300">${h.pick} lok.</span>
+              <span class="text-sky-300">${h.trans} tr.</span>
+              <span>Przestoje: ${h.idleCount} (${h.idleMin} min)</span>
+            </div>`;
+          list.appendChild(row);
+        });
+      }
+
+      function archiveShift() {
+        const shiftLen = getShiftLengthMins();
+        const totalWorkHours = getTotalWorkMins() / 60;
+        const pick = Number(state.pickCount) || 0;
+        const trans = Number(state.transCount) || 0;
+        if (pick === 0 && trans === 0) return;
+        settleIdle(state.pickTimer);
+        settleIdle(state.transTimer);
+        const earned = pick / PICK_NORM + trans / TRANS_NORM;
+        state.history.unshift({
+          date: Date.now(),
+          start: state.shiftStart,
+          end: state.shiftEnd,
+          pick,
+          trans,
+          pct: Math.floor((earned / totalWorkHours) * 100 + 1e-9),
+          idleCount: (state.pickTimer.idleCount || 0) + (state.transTimer.idleCount || 0),
+          idleMin: Math.round(((state.pickTimer.idleSec || 0) + (state.transTimer.idleSec || 0)) / 60)
+        });
+        state.history = state.history.slice(0, MAX_HISTORY);
+      }
+
+      // =====================================================================
+      // OBLICZENIA CZASU ZMIANY I STATYSTYK ŁĄCZONYCH
+      // =====================================================================
+      function parseTimeToMins(str) {
+        if (!str || !str.includes(':')) return 0;
+        const [h, m] = str.split(':').map(Number);
+        return (h % 24) * 60 + (m % 60);
+      }
+
+      function formatMinsToClock(mins) {
+        const norm = ((Math.round(mins) % 1440) + 1440) % 1440;
+        const h = Math.floor(norm / 60);
+        const m = norm % 60;
+        return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      }
+
+      function formatDurationHM(mins) {
+        const r = Math.max(0, Math.round(mins));
+        const h = Math.floor(r / 60);
+        const m = r % 60;
+        if (h === 0) return `${m}m`;
+        return `${h}h ${String(m).padStart(2, '0')}m`;
+      }
+
+      function getShiftLengthMins() {
+        const s = parseTimeToMins(state.shiftStart);
+        const e = parseTimeToMins(state.shiftEnd);
+        let d = e - s;
+        if (d <= 0) d += 1440;
+        return d;
+      }
+
+      function getOffsetFromStart(clockStr) {
+        const s = parseTimeToMins(state.shiftStart);
+        const c = parseTimeToMins(clockStr);
+        const len = getShiftLengthMins();
+        let off = c - s;
+        if (off < 0) off += 1440;
+        if (off > len + 180) return 0;
+        return off;
+      }
+
+      // Okno przerwy w minutach od startu zmiany (tylko gdy podano godzinę i mieści się w zmianie)
+      function getBreakWindow() {
+        const len = getShiftLengthMins();
+        const bLen = Math.max(0, Math.min(Number(state.breakMinutes) || 0, len - 1));
+        if (!bLen || !state.breakStart || !state.breakStart.includes(':')) return null;
+        const bStart = ((parseTimeToMins(state.breakStart) - parseTimeToMins(state.shiftStart)) % 1440 + 1440) % 1440;
+        if (bStart >= len) return null; // godzina przerwy poza zmianą -> traktuj jak bez godziny
+        return { bStart, bEnd: Math.min(len, bStart + bLen) };
+      }
+
+      // Ile minut przerwy faktycznie odejmujemy od zmiany
+      function getBreakDeductMins() {
+        if (!state.deductBreak) return 0;
+        const len = getShiftLengthMins();
+        const w = getBreakWindow();
+        if (w) return w.bEnd - w.bStart;
+        return Math.max(0, Math.min(Number(state.breakMinutes) || 0, len - 1));
+      }
+
+      function getTotalWorkMins() {
+        return Math.max(1, getShiftLengthMins() - getBreakDeductMins());
+      }
+
+      // Minuty czystej pracy od startu zmiany do minuty `offsetMins`
+      function getEffectiveWorkMins(offsetMins) {
+        const len = getShiftLengthMins();
+        const clamped = Math.max(0, Math.min(offsetMins, len));
+        const ded = getBreakDeductMins();
+        if (!ded) return clamped;
+        const w = getBreakWindow();
+        if (w) {
+          if (clamped <= w.bStart) return clamped;
+          if (clamped <= w.bEnd) return w.bStart;
+          return clamped - (w.bEnd - w.bStart);
+        }
+        return clamped * ((len - ded) / len); // bez godziny: przerwa rozłożona równo
+      }
+
+      // Odwrotność: po ilu minutach zegara mija `targetWorkMins` czystej pracy
+      function workMinsToClockOffset(targetWorkMins) {
+        const len = getShiftLengthMins();
+        const ded = getBreakDeductMins();
+        const totalWork = len - ded;
+        if (targetWorkMins <= 0) return 0;
+        if (targetWorkMins > totalWork) return len + (targetWorkMins - totalWork);
+        if (!ded) return targetWorkMins;
+        const w = getBreakWindow();
+        if (w) {
+          if (targetWorkMins <= w.bStart) return targetWorkMins;
+          return targetWorkMins + (w.bEnd - w.bStart);
+        }
+        return targetWorkMins * (len / totalWork);
+      }
+
+      function getCurrentClock() {
+        if (state.simMode && state.simTime) return state.simTime;
+        const now = new Date();
+        return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      }
+
+      function renderAll() {
+        const clockStr = getCurrentClock();
+        const shiftStartMins = parseTimeToMins(state.shiftStart);
+        const shiftLen = getShiftLengthMins();
+        const bLen = Math.max(0, Math.min(Number(state.breakMinutes) || 0, shiftLen - 1));
+        const totalWorkMins = getTotalWorkMins();
+        const totalWorkHours = totalWorkMins / 60;
+
+        // Nagłówek
+        document.getElementById('headerShiftInfo').textContent =
+          `${state.shiftStart}–${state.shiftEnd} • ${bLen > 0 ? (state.deductBreak ? `Przerwa ${bLen}m` : `Przerwa ${bLen}m w normie`) : 'Bez przerwy'}`;
+
+        document.getElementById('clockText').textContent = clockStr;
+        const clockBtn = document.getElementById('clockToggleBtn');
+        const clockDot = document.getElementById('clockDot');
+        const simBar = document.getElementById('simBar');
+
+        if (state.simMode) {
+          clockBtn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition active:scale-95 bg-amber-500/15 border-amber-500/40 text-amber-300';
+          clockDot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          simBar.classList.remove('hidden');
+        } else {
+          clockBtn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition active:scale-95 bg-emerald-500/10 border-emerald-500/30 text-emerald-300';
+          clockDot.className = 'w-2 h-2 rounded-full bg-emerald-400 pulse-live';
+          simBar.classList.add('hidden');
+        }
+
+
+        // Obliczenia łączone (godziny normatywne wypracowane z obu zadań)
+        const pickCount = Math.max(0, Number(state.pickCount) || 0);
+        const transCount = Math.max(0, Number(state.transCount) || 0);
+
+        const pickNormHours = pickCount / PICK_NORM;
+        const transNormHours = transCount / TRANS_NORM;
+        const earnedNormHours = pickNormHours + transNormHours;
+
+        const pickPctOfShift = totalWorkHours > 0 ? (pickNormHours / totalWorkHours) * 100 : 0;
+        const transPctOfShift = totalWorkHours > 0 ? (transNormHours / totalWorkHours) * 100 : 0;
+        const totalPctOfShift = pickPctOfShift + transPctOfShift;
+
+        // Czas upłynięty na zmianie
+        const offsetMins = getOffsetFromStart(clockStr);
+        const clampedOffset = Math.max(0, Math.min(offsetMins, shiftLen));
+        const elapsedWorkMins = getEffectiveWorkMins(clampedOffset);
+        const elapsedWorkHours = elapsedWorkMins / 60;
+        const remainingWorkMins = Math.max(0, totalWorkMins - elapsedWorkMins);
+        const remainingWorkHours = remainingWorkMins / 60;
+
+        const expectedPct = totalWorkMins > 0 ? (elapsedWorkMins / totalWorkMins) * 100 : 0;
+
+        // Cele funkcji: czas w funkcji × norma. Kompletacja liczy się do momentu
+        // przełączenia, reszta zmiany (przy obecnej funkcji) idzie na transporty.
+        const pickMinsSoFar = fnWorkMins('pick', clampedOffset);
+        const transMinsSoFar = fnWorkMins('trans', clampedOffset);
+        const pickMinsPlan = pickMinsSoFar + (state.activeFn === 'pick' ? remainingWorkMins : 0);
+        const transMinsPlan = transMinsSoFar + (state.activeFn === 'trans' ? remainingWorkMins : 0);
+        const pickShiftTarget = Math.ceil((pickMinsPlan / 60) * PICK_NORM - 1e-9);
+        const transShiftTarget = Math.ceil((transMinsPlan / 60) * TRANS_NORM - 1e-9);
+        document.getElementById('pickTargetText').textContent = pickShiftTarget;
+        document.getElementById('transTargetText').textContent = transShiftTarget;
+        document.getElementById('pickTimeText').textContent = formatDurationHM(pickMinsPlan);
+        document.getElementById('transTimeText').textContent = formatDurationHM(transMinsPlan);
+        renderFnSwitch();
+
+        // Pasek postępu i wskaźniki łączne
+        document.getElementById('workedHoursBadge').textContent =
+          `Wypracowano: ${earnedNormHours.toFixed(2)}h / ${totalWorkHours.toFixed(2)}h`;
+        document.getElementById('totalNormPctText').textContent = `${Math.floor(totalPctOfShift + 1e-9)}%`;
+        document.getElementById('planClockLabel').textContent = clockStr;
+        document.getElementById('expectedPctText').textContent = `${Math.round(expectedPct)}%`;
+
+        document.getElementById('totalNormBar').style.width = `${Math.min(100, Math.round(totalPctOfShift))}%`;
+        document.getElementById('expectedNormMarker').style.left = `${Math.min(100, Math.round(expectedPct))}%`;
+
+        document.getElementById('pickShareText').textContent = `${Math.round(pickPctOfShift)}%`;
+        document.getElementById('transShareText').textContent = `${Math.round(transPctOfShift)}%`;
+
+        // Pasek stanu w nagłówku + procent celu na kartach
+        document.getElementById('stripPct').textContent = `${Math.floor(totalPctOfShift + 1e-9)}%`;
+        document.getElementById('stripPlan').textContent = `${Math.round(expectedPct)}%`;
+        document.getElementById('stripBar').style.width = `${Math.min(100, totalPctOfShift)}%`;
+        document.getElementById('stripMarker').style.left = `${Math.min(100, expectedPct)}%`;
+        {
+          const dm = Math.round((earnedNormHours - elapsedWorkHours) * 60);
+          const el = document.getElementById('stripBalance');
+          el.textContent = dm > 0 ? `+${dm} min` : dm < 0 ? `${dm} min` : '±0 min';
+          el.className = 'px-2 py-0.5 rounded-lg font-mono text-xs font-bold ' + (dm > 0
+            ? 'bg-emerald-500/15 text-emerald-300'
+            : dm < 0 ? 'bg-rose-500/15 text-rose-300' : 'bg-sky-500/15 text-sky-300');
+        }
+        const pickGoalPct = pickShiftTarget > 0 ? (pickCount / pickShiftTarget) * 100 : (pickCount > 0 ? 100 : 0);
+        const transGoalPct = transShiftTarget > 0 ? (transCount / transShiftTarget) * 100 : (transCount > 0 ? 100 : 0);
+        document.getElementById('pickPctText').textContent = `${Math.floor(pickGoalPct + 1e-9)}%`;
+        document.getElementById('transPctText').textContent = `${Math.floor(transGoalPct + 1e-9)}%`;
+        document.getElementById('pickProgressBar').style.width = `${Math.min(100, pickGoalPct)}%`;
+        document.getElementById('transProgressBar').style.width = `${Math.min(100, transGoalPct)}%`;
+
+        // 1. Bilans łączny (zapas / strata w minutach i w przeliczeniu na lokacje oraz transporty)
+        const diffNormHours = earnedNormHours - elapsedWorkHours;
+        const diffMins = Math.round(diffNormHours * 60);
+        const diffAsPick = Math.round(diffNormHours * PICK_NORM);
+        const diffAsTrans = Math.round(diffNormHours * TRANS_NORM);
+
+        const balanceTile = document.getElementById('balanceTile');
+        const balanceBadge = document.getElementById('balanceStatusBadge');
+        const balanceMinEl = document.getElementById('balanceMinutesText');
+        const balancePickEl = document.getElementById('balancePickUnitsText');
+        const balanceTransEl = document.getElementById('balanceTransUnitsText');
+
+        if (diffMins > 0) {
+          balanceTile.className = 'rounded-2xl p-3.5 bg-slate-950/80 border border-emerald-500/40';
+          balanceBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300';
+          balanceBadge.textContent = 'Zapas';
+          balanceMinEl.className = 'mt-1.5 font-mono text-2xl font-extrabold text-emerald-400';
+          balanceMinEl.textContent = `+${diffMins} min przewagi`;
+          balancePickEl.textContent = `+${diffAsPick} lok.`;
+          balanceTransEl.textContent = `+${diffAsTrans} transp.`;
+        } else if (diffMins < 0) {
+          balanceTile.className = 'rounded-2xl p-3.5 bg-slate-950/80 border border-rose-500/40';
+          balanceBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-rose-500/20 text-rose-300';
+          balanceBadge.textContent = 'Strata';
+          balanceMinEl.className = 'mt-1.5 font-mono text-2xl font-extrabold text-rose-400';
+          balanceMinEl.textContent = `${diffMins} min straty`;
+          balancePickEl.textContent = `${diffAsPick} lok.`;
+          balanceTransEl.textContent = `${diffAsTrans} transp.`;
+        } else {
+          balanceTile.className = 'rounded-2xl p-3.5 bg-slate-950/80 border border-sky-500/40';
+          balanceBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-sky-500/20 text-sky-300';
+          balanceBadge.textContent = 'Równo';
+          balanceMinEl.className = 'mt-1.5 font-mono text-2xl font-extrabold text-sky-400';
+          balanceMinEl.textContent = '0 min różnicy';
+          balancePickEl.textContent = '0 lok.';
+          balanceTransEl.textContent = '0 transp.';
+        }
+
+        // 2. Aktualne średnie tempo
+        const pickPace = pickMinsSoFar > 1 ? (pickCount / (pickMinsSoFar / 60)) : 0;
+        const transPace = transMinsSoFar > 1 ? (transCount / (transMinsSoFar / 60)) : 0;
+        const overallPaceRatio = elapsedWorkHours > 0 ? (earnedNormHours / elapsedWorkHours) : 0;
+
+        document.getElementById('pickPaceText').textContent = pickPace.toFixed(1);
+        document.getElementById('transPaceText').textContent = transPace.toFixed(1);
+        document.getElementById('overallPacePctBadge').textContent = `${Math.floor(overallPaceRatio * 100 + 1e-9)}% normy`;
+        document.getElementById('remainingWorkText').textContent = formatDurationHM(remainingWorkMins);
+
+        // 3. Wymagane tempo do końca zmiany (dla lokacji oraz dla transportów)
+        const remainingNormHours = Math.max(0, totalWorkHours - earnedNormHours);
+        const remPickUnits = Math.max(0, Math.ceil(remainingNormHours * PICK_NORM - 1e-9));
+        const remTransUnits = Math.max(0, Math.ceil(remainingNormHours * TRANS_NORM - 1e-9));
+
+        document.getElementById('reqPickLabel').textContent = state.activeFn === 'pick' ? 'Kompletacja (teraz):' : 'Gdyby wrócić na lokacje:';
+        document.getElementById('reqTransLabel').textContent = state.activeFn === 'trans' ? 'Transporty (teraz):' : 'Gdy przejdziesz na transporty:';
+        const reqPickEl = document.getElementById('reqPickPaceText');
+        const reqTransEl = document.getElementById('reqTransPaceText');
+        const remEqEl = document.getElementById('remainingEquivalentText');
+
+        if (remainingNormHours <= 0) {
+          reqPickEl.textContent = '0.0 lok./h';
+          reqPickEl.className = 'font-mono text-base font-bold text-emerald-400';
+          reqTransEl.textContent = '0.0 transp./h';
+          reqTransEl.className = 'font-mono text-base font-bold text-emerald-400';
+          remEqEl.textContent = '100% normy zmiany już wyrobione!';
+        } else if (remainingWorkHours <= 0) {
+          reqPickEl.textContent = '∞ lok./h';
+          reqTransEl.textContent = '∞ transp./h';
+          remEqEl.textContent = `Brakuje: ${remPickUnits} lok. lub ${remTransUnits} transp.`;
+        } else {
+          const reqPickPace = (remainingNormHours * PICK_NORM) / remainingWorkHours;
+          const reqTransPace = (remainingNormHours * TRANS_NORM) / remainingWorkHours;
+
+          reqPickEl.textContent = `${reqPickPace.toFixed(1)} lok./h`;
+          reqPickEl.className = reqPickPace <= PICK_NORM
+            ? 'font-mono text-base font-bold text-emerald-400'
+            : 'font-mono text-base font-bold text-amber-400';
+
+          reqTransEl.textContent = `${reqTransPace.toFixed(1)} transp./h`;
+          reqTransEl.className = reqTransPace <= TRANS_NORM
+            ? 'font-mono text-base font-bold text-sky-400'
+            : 'font-mono text-base font-bold text-amber-400';
+
+          remEqEl.textContent = `Zostało: ${remPickUnits} lok. lub ${remTransUnits} transp.`;
+        }
+
+        // 4. Prognoza na koniec zmiany i godzina 100% normy
+        const estClockEl = document.getElementById('estFinishClockText');
+        const projPctEl = document.getElementById('projectedPctText');
+        const estSubEl = document.getElementById('estFinishSubtext');
+
+        if (totalPctOfShift >= 100) {
+          estClockEl.textContent = 'GOTOWE!';
+          estClockEl.className = 'font-mono text-xl font-extrabold text-emerald-400';
+          projPctEl.textContent = `${Math.floor(totalPctOfShift + 1e-9)}%`;
+          estSubEl.textContent = 'Cel zmiany osiągnięty!';
+        } else if (overallPaceRatio > 0.02 && elapsedWorkMins > 0) {
+          const workMinsNeeded = totalWorkMins / overallPaceRatio;
+          const clockOffset100 = workMinsToClockOffset(workMinsNeeded);
+          const finishClock = formatMinsToClock(shiftStartMins + clockOffset100);
+          const projectedPct = Math.floor(overallPaceRatio * 100 + 1e-9);
+
+          estClockEl.textContent = finishClock;
+          estClockEl.className = clockOffset100 <= shiftLen
+            ? 'font-mono text-xl font-extrabold text-sky-400'
+            : 'font-mono text-xl font-extrabold text-amber-400';
+
+          projPctEl.textContent = `${projectedPct}%`;
+          projPctEl.className = projectedPct >= 100
+            ? 'font-mono text-base font-bold text-emerald-400'
+            : 'font-mono text-base font-bold text-white';
+
+          const minsDiffEnd = Math.round(shiftLen - clockOffset100);
+          if (minsDiffEnd > 0) {
+            estSubEl.textContent = `${formatDurationHM(minsDiffEnd)} przed końcem zmiany`;
+          } else if (minsDiffEnd < 0) {
+            estSubEl.textContent = `${formatDurationHM(Math.abs(minsDiffEnd))} po czasie zmiany`;
+          } else {
+            estSubEl.textContent = 'Równo na koniec zmiany';
+          }
+        } else {
+          estClockEl.textContent = '--:--';
+          estClockEl.className = 'font-mono text-xl font-extrabold text-slate-500';
+          projPctEl.textContent = '0%';
+          estSubEl.textContent = 'Zacznij odbijać, aby wyliczyć';
+        }
+
+        // 5. Rozkład godzinowy zmiany
+        renderHourlySchedule(shiftStartMins, shiftLen, clampedOffset, totalWorkMins, pickShiftTarget, transShiftTarget);
+      }
+
+      function renderHourlySchedule(shiftStartMins, shiftLen, currentOffset, totalWorkMins, pickTarget, transTarget) {
+        const grid = document.getElementById('hourlyGrid');
+        grid.innerHTML = '';
+
+        const points = [];
+        const firstNextHour = (Math.floor(shiftStartMins / 60) + 1) * 60;
+        let firstOff = firstNextHour - shiftStartMins;
+        if (firstOff <= 0) firstOff += 60;
+
+        for (let off = firstOff; off < shiftLen; off += 60) {
+          points.push(off);
+        }
+        points.push(shiftLen);
+
+        points.forEach((off, idx) => {
+          const isLast = idx === points.length - 1;
+          const label = formatMinsToClock(shiftStartMins + off);
+          const workAt = getEffectiveWorkMins(off);
+          // Odcinki z przeszłości + aktywna funkcja do końca zmiany
+          const futureFrom = Math.min(off, currentOffset);
+          const extra = Math.max(0, workAt - getEffectiveWorkMins(futureFrom));
+          const pMins = fnWorkMins('pick', futureFrom) + (state.activeFn === 'pick' ? extra : 0);
+          const tMins = fnWorkMins('trans', futureFrom) + (state.activeFn === 'trans' ? extra : 0);
+          const pVal = isLast ? pickTarget : Math.ceil((pMins / 60) * PICK_NORM - 1e-9);
+          const tVal = isLast ? transTarget : Math.ceil((tMins / 60) * TRANS_NORM - 1e-9);
+          const pctVal = totalWorkMins > 0 ? Math.round((workAt / totalWorkMins) * 100) : 0;
+
+          const passed = currentOffset >= off;
+          const active = !passed && (idx === 0 || currentOffset >= points[idx - 1]);
+
+          // Wykonanie rzeczywiste (z dziennika odbić) dla minionych i bieżącej godziny
+          let actualHtml = '';
+          if (!state.simMode && (passed || active)) {
+            const actH = actualNormHoursUpTo(passed ? off : currentOffset);
+            const actPct = totalWorkMins > 0 ? Math.floor((actH * 60 / totalWorkMins) * 100 + 1e-9) : 0;
+            const planNow = passed ? pctVal : (totalWorkMins > 0 ? Math.round((getEffectiveWorkMins(currentOffset) / totalWorkMins) * 100) : 0);
+            const cls = actPct >= planNow ? 'text-emerald-400' : 'text-rose-400';
+            actualHtml = `<div class="mt-1 pt-1 border-t border-slate-800 flex items-center justify-between text-[10px] font-mono">
+                <span class="text-slate-500">${active ? 'Teraz' : 'Ty'}</span>
+                <span class="font-bold ${cls}">${actPct}%</span>
+              </div>`;
+          }
+
+          const cell = document.createElement('div');
+          cell.className = `rounded-xl p-2.5 border transition ${
+            active
+              ? 'bg-emerald-500/15 border-emerald-500/50'
+              : passed
+                ? 'bg-slate-900/50 border-slate-800/70 opacity-60'
+                : 'bg-slate-950/75 border-slate-800'
+          }`;
+
+          cell.innerHTML = `
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold ${active ? 'text-emerald-300' : 'text-slate-400'}">${label}</span>
+              <span class="font-mono text-[10px] text-slate-500">${pctVal}%</span>
+            </div>
+            <div class="mt-1 flex items-center justify-between text-xs font-mono font-bold">
+              <span class="text-emerald-300" title="Kompletacja">${pVal} <span class="text-[10px] font-normal text-slate-400">lok.</span></span>
+              <span class="text-sky-300" title="Transporty">${tVal} <span class="text-[10px] font-normal text-slate-400">tr.</span></span>
+            </div>
+            ${actualHtml}
+          `;
+          grid.appendChild(cell);
+        });
+      }
+
+      // =====================================================================
+      // SYNCHRONIZACJA KONTROLEK USTAWIEŃ
+      // =====================================================================
+      function syncControls() {
+        document.getElementById('shiftStartInput').value = state.shiftStart;
+        document.getElementById('shiftEndInput').value = state.shiftEnd;
+        document.getElementById('breakStartInput').value = state.breakStart || '';
+        document.getElementById('deductBreakCheckbox').checked = Boolean(state.deductBreak);
+        document.getElementById('pickCountInput').value = state.pickCount;
+        document.getElementById('transCountInput').value = state.transCount;
+        document.getElementById('simTimeInput').value = state.simTime || getCurrentClock();
+
+        // Przyciski przerwy (0 / 15 / 30 min)
+        document.querySelectorAll('.break-min-btn').forEach(btn => {
+          const val = Number(btn.getAttribute('data-break-min'));
+          const isSel = Number(state.breakMinutes) === val;
+          btn.className = isSel
+            ? 'break-min-btn py-2 rounded-xl border text-xs font-mono font-bold transition bg-emerald-500/20 border-emerald-500 text-emerald-300'
+            : 'break-min-btn py-2 rounded-xl border text-xs font-mono font-bold transition bg-slate-900 border-slate-700 text-slate-400 hover:text-white';
+        });
+
+        // Przełączniki: dźwięk / wibracje / ekran
+        const setBadge = (id, on, supported) => {
+          const el = document.getElementById(id);
+          if (supported === false) {
+            el.textContent = 'BRAK';
+            el.className = 'px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-800 text-slate-500';
+            return;
+          }
+          el.textContent = on ? 'WŁ.' : 'WYŁ.';
+          el.className = on
+            ? 'px-2 py-0.5 rounded-md font-mono text-[11px] bg-emerald-500/20 text-emerald-300'
+            : 'px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-800 text-slate-400';
+        };
+        setBadge('soundStateBadge', state.soundEnabled);
+        setBadge('vibrateStateBadge', state.vibrateEnabled, 'vibrate' in navigator);
+        setBadge('bgStateBadge', state.bgEnabled);
+        setBadge('wakeStateBadge', state.wakeLockEnabled, 'wakeLock' in navigator);
+      }
+
+      // =====================================================================
+      // PRZYPISANIE WSZYSTKICH ZDARZEŃ (PEWNE, BEZPOSREDNIE addEventListener)
+      // =====================================================================
+      document.addEventListener('DOMContentLoaded', () => {
+        const pickInput = document.getElementById('pickCountInput');
+        const transInput = document.getElementById('transCountInput');
+
+        // --- TOAST: przycisk akcji (Cofnij / Odśwież) ---
+        document.getElementById('toastActionBtn').addEventListener('click', () => {
+          const fn = toastAction;
+          if (fn) fn(); else hideToast();
+        });
+
+        // --- PRZEŁĄCZNIK FUNKCJI ---
+        document.querySelectorAll('.fn-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const fn = btn.getAttribute('data-fn');
+            if (fn === state.activeFn) return;
+            const snap = snapshot();
+            switchFn(fn, false);
+            renderTimers();
+            renderAll();
+            renderSegEditor();
+            offerUndo(`Funkcja: ${FN_NAME[fn]} od ${getCurrentClockReal()}`, snap);
+          });
+        });
+
+        // --- KOMPLETACJA: +1, -1, wpisanie ręczne, pauza, reset 5:00 ---
+        document.getElementById('pickPlusBtn').addEventListener('click', () => {
+          const snap = snapshot();
+          const switched = state.activeFn !== 'pick';
+          if (switched) switchFn('pick', true); // odbicie na drugiej funkcji = przełączenie
+          state.pickCount = Math.max(0, (Number(state.pickCount) || 0) + 1);
+          pickInput.value = state.pickCount;
+          logEvent('pick', 1);
+          resetTimer('pickTimer', true);
+          renderAll();
+          offerUndo(`${switched ? 'Przełączono na: Kompletacja • ' : ''}+1 lok. → ${state.pickCount}`, snap);
+        });
+
+        document.getElementById('pickMinusBtn').addEventListener('click', () => {
+          const before = Number(state.pickCount) || 0;
+          if (before <= 0) return;
+          const snap = snapshot();
+          state.pickCount = Math.max(0, before - 1);
+          pickInput.value = state.pickCount;
+          logEvent('pick', state.pickCount - before);
+          saveState();
+          renderAll();
+          offerUndo(`−1 lok. → ${state.pickCount}`, snap);
+        });
+
+        pickInput.addEventListener('input', () => {
+          const prev = Number(state.pickCount) || 0;
+          const next = Math.max(0, Math.floor(Number(pickInput.value) || 0));
+          if (next > prev && state.activeFn !== 'pick') switchFn('pick', true);
+          state.pickCount = next;
+          logEvent('pick', next - prev);
+          if (next > prev) {
+            resetTimer('pickTimer', true);
+          } else {
+            saveState();
+          }
+          renderAll();
+        });
+
+        document.getElementById('pickTimerPauseBtn').addEventListener('click', () => {
+          toggleTimerPause('pickTimer');
+        });
+
+        document.getElementById('pickTimerResetBtn').addEventListener('click', () => {
+          const snap = snapshot();
+          resetTimer('pickTimer', true);
+          offerUndo('Kompletacja: licznik zresetowany do 05:00', snap);
+        });
+
+        // --- TRANSPORTY: +1, -1, wpisanie ręczne, pauza, reset 5:00 ---
+        document.getElementById('transPlusBtn').addEventListener('click', () => {
+          const snap = snapshot();
+          const switched = state.activeFn !== 'trans';
+          if (switched) switchFn('trans', true); // odbicie na drugiej funkcji = przełączenie
+          state.transCount = Math.max(0, (Number(state.transCount) || 0) + 1);
+          transInput.value = state.transCount;
+          logEvent('trans', 1);
+          resetTimer('transTimer', true);
+          renderAll();
+          offerUndo(`${switched ? 'Przełączono na: Transporty • ' : ''}+1 transp. → ${state.transCount}`, snap);
+        });
+
+        document.getElementById('transMinusBtn').addEventListener('click', () => {
+          const before = Number(state.transCount) || 0;
+          if (before <= 0) return;
+          const snap = snapshot();
+          state.transCount = Math.max(0, before - 1);
+          transInput.value = state.transCount;
+          logEvent('trans', state.transCount - before);
+          saveState();
+          renderAll();
+          offerUndo(`−1 transp. → ${state.transCount}`, snap);
+        });
+
+        transInput.addEventListener('input', () => {
+          const prev = Number(state.transCount) || 0;
+          const next = Math.max(0, Math.floor(Number(transInput.value) || 0));
+          if (next > prev && state.activeFn !== 'trans') switchFn('trans', true);
+          state.transCount = next;
+          logEvent('trans', next - prev);
+          if (next > prev) {
+            resetTimer('transTimer', true);
+          } else {
+            saveState();
+          }
+          renderAll();
+        });
+
+        document.getElementById('transTimerPauseBtn').addEventListener('click', () => {
+          toggleTimerPause('transTimer');
+        });
+
+        document.getElementById('transTimerResetBtn').addEventListener('click', () => {
+          const snap = snapshot();
+          resetTimer('transTimer', true);
+          offerUndo('Transporty: licznik zresetowany do 05:00', snap);
+        });
+
+        // --- KOREKTA ODCINKÓW ---
+        const segEditor = document.getElementById('segEditor');
+        document.getElementById('fnInfoBtn').addEventListener('click', () => {
+          segEditor.classList.toggle('hidden');
+          renderSegEditor();
+          if (!segEditor.classList.contains('hidden')) segEditor.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+        document.getElementById('segEditorCloseBtn').addEventListener('click', () => segEditor.classList.add('hidden'));
+        const segList = document.getElementById('segList');
+        segList.addEventListener('input', (e) => {
+          const i = e.target.getAttribute('data-seg-time');
+          if (i == null) return;
+          const save = segList.querySelector(`[data-seg-save="${i}"]`);
+          if (save) save.classList.remove('hidden');
+        });
+        segList.addEventListener('click', (e) => {
+          const saveBtn = e.target.closest('[data-seg-save]');
+          const delBtn = e.target.closest('[data-seg-del]');
+          if (saveBtn) {
+            const i = Number(saveBtn.getAttribute('data-seg-save'));
+            const val = segList.querySelector(`[data-seg-time="${i}"]`).value;
+            const snap = snapshot();
+            const err = setSegmentClock(i, val);
+            if (err) { showToast(err); return; }
+            saveState();
+            renderAll();
+            renderSegEditor();
+            offerUndo(`${FN_NAME[state.segments[i].fn]} od ${val}`, snap);
+          } else if (delBtn) {
+            const i = Number(delBtn.getAttribute('data-seg-del'));
+            const snap = snapshot();
+            const fnName = FN_NAME[state.segments[i].fn];
+            deleteSegment(i);
+            saveState();
+            renderTimers();
+            renderAll();
+            renderSegEditor();
+            offerUndo(`Usunięto odcinek: ${fnName}`, snap);
+          }
+        });
+
+        // --- KOPIA ZAPASOWA ---
+        const importInput = document.getElementById('importFileInput');
+        document.getElementById('exportBtn').addEventListener('click', exportBackup);
+        document.getElementById('importBtn').addEventListener('click', () => { importInput.value = ''; importInput.click(); });
+        importInput.addEventListener('change', () => {
+          const f = importInput.files && importInput.files[0];
+          if (!f) return;
+          if (f.size > 5 * 1024 * 1024) { showToast('Plik jest za duży'); return; }
+          const reader = new FileReader();
+          reader.onload = () => {
+            const err = importBackupText(String(reader.result || ''));
+            if (err) showToast(err);
+          };
+          reader.onerror = () => showToast('Nie udało się odczytać pliku');
+          reader.readAsText(f);
+        });
+
+        // --- NAGŁÓWEK: Zegar / Symulacja / Ustawienia ---
+        document.getElementById('clockToggleBtn').addEventListener('click', () => {
+          if (state.simMode) {
+            state.simMode = false;
+          } else {
+            state.simTime = getCurrentClock();
+            state.simMode = true;
+            document.getElementById('simTimeInput').value = state.simTime;
+          }
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('simTimeInput').addEventListener('input', (e) => {
+          state.simTime = e.target.value;
+          state.simMode = true;
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('liveResetBtn').addEventListener('click', () => {
+          state.simMode = false;
+          saveState();
+          renderAll();
+          showToast('Powrót do czasu rzeczywistego');
+        });
+
+        document.getElementById('settingsToggleBtn').addEventListener('click', () => {
+          document.getElementById('settingsPanel').classList.toggle('hidden');
+        });
+
+        document.getElementById('settingsCloseBtn').addEventListener('click', () => {
+          document.getElementById('settingsPanel').classList.add('hidden');
+        });
+
+        // --- USTAWIENIA ZMIANY ---
+        document.querySelectorAll('.shift-preset-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = btn.getAttribute('data-shift-preset');
+            if (p === 'I') { state.shiftStart = '06:00'; state.shiftEnd = '14:00'; }
+            if (p === 'II') { state.shiftStart = '14:00'; state.shiftEnd = '22:00'; }
+            if (p === 'III') { state.shiftStart = '22:00'; state.shiftEnd = '06:00'; }
+            syncControls();
+            saveState();
+            renderAll();
+            showToast(`Ustawiono zmianę ${state.shiftStart} – ${state.shiftEnd}`);
+          });
+        });
+
+        document.getElementById('shiftStartInput').addEventListener('input', (e) => {
+          if (e.target.value) {
+            state.shiftStart = e.target.value;
+            saveState();
+            renderAll();
+          }
+        });
+
+        document.getElementById('shiftEndInput').addEventListener('input', (e) => {
+          if (e.target.value) {
+            state.shiftEnd = e.target.value;
+            saveState();
+            renderAll();
+          }
+        });
+
+        document.querySelectorAll('.break-min-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.breakMinutes = Number(btn.getAttribute('data-break-min')) || 0;
+            syncControls();
+            saveState();
+            renderAll();
+            showToast(`Przerwa: ${state.breakMinutes} min`);
+          });
+        });
+
+        document.getElementById('breakStartInput').addEventListener('input', (e) => {
+          state.breakStart = e.target.value || '';
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('clearBreakTimeBtn').addEventListener('click', () => {
+          state.breakStart = '';
+          document.getElementById('breakStartInput').value = '';
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('deductBreakCheckbox').addEventListener('change', (e) => {
+          state.deductBreak = e.target.checked;
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('soundToggleBtn').addEventListener('click', () => {
+          state.soundEnabled = !state.soundEnabled;
+          syncControls();
+          saveState();
+          if (state.soundEnabled) {
+            unlockAudio();
+            if (IS_IOS) { ensureAudioEls(); try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} }
+            signal('test');
+            showToast('Alarm dźwiękowy włączony');
+          } else {
+            if (state.bgEnabled) { state.bgEnabled = false; stopBackground(); syncControls(); saveState(); }
+            showToast('Alarm dźwiękowy wyłączony');
+          }
+        });
+
+        document.getElementById('vibrateToggleBtn').addEventListener('click', () => {
+          if (!('vibrate' in navigator)) { showToast('Ta przeglądarka nie obsługuje wibracji (iPhone)'); return; }
+          state.vibrateEnabled = !state.vibrateEnabled;
+          syncControls();
+          saveState();
+          if (state.vibrateEnabled) navigator.vibrate(300);
+          showToast(state.vibrateEnabled ? 'Wibracje włączone' : 'Wibracje wyłączone');
+        });
+
+        document.getElementById('bgToggleBtn').addEventListener('click', () => {
+          state.bgEnabled = !state.bgEnabled;
+          if (state.bgEnabled && !state.soundEnabled) state.soundEnabled = true;
+          syncControls();
+          saveState();
+          if (state.bgEnabled) {
+            startBackground();
+            showToast('Alarm będzie działał przy zgaszonym ekranie');
+          } else {
+            stopBackground();
+            showToast('Praca w tle wyłączona');
+          }
+        });
+
+        document.getElementById('wakeToggleBtn').addEventListener('click', async () => {
+          if (!('wakeLock' in navigator)) { showToast('Przeglądarka nie obsługuje blokady wygaszania'); return; }
+          state.wakeLockEnabled = !state.wakeLockEnabled;
+          syncControls();
+          saveState();
+          await applyWakeLock();
+          showToast(state.wakeLockEnabled ? 'Ekran nie będzie się wygaszał' : 'Ekran wygasza się normalnie');
+        });
+
+        // Historia zmian
+        document.getElementById('historyToggleBtn').addEventListener('click', () => {
+          const panel = document.getElementById('historyPanel');
+          panel.classList.toggle('hidden');
+          document.getElementById('historyChevron').textContent = panel.classList.contains('hidden') ? '▼' : '▲';
+        });
+        document.getElementById('historyClearBtn').addEventListener('click', () => {
+          if (!state.history.length) return;
+          if (document.getElementById('historyClearBtn').dataset.armed !== '1') {
+            const b = document.getElementById('historyClearBtn');
+            b.dataset.armed = '1';
+            b.textContent = 'Na pewno? Kliknij ponownie';
+            setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Wyczyść historię'; }, 3000);
+            return;
+          }
+          state.history = [];
+          saveState();
+          renderHistory();
+          showToast('Historia wyczyszczona');
+        });
+
+        // Dwustopniowy reset zmiany (bez window.confirm)
+        const step1 = document.getElementById('resetStep1Wrap');
+        const step2 = document.getElementById('resetStep2Wrap');
+
+        document.getElementById('resetShiftBtn').addEventListener('click', () => {
+          step1.classList.add('hidden');
+          step2.classList.remove('hidden');
+        });
+
+        document.getElementById('resetCancelBtn').addEventListener('click', () => {
+          step2.classList.add('hidden');
+          step1.classList.remove('hidden');
+        });
+
+        document.getElementById('resetConfirmBtn').addEventListener('click', () => {
+          const snap = snapshot();
+          archiveShift();
+          state.pickCount = 0;
+          state.transCount = 0;
+          state.events = [];
+          state.simMode = false;
+          const ph0 = getPhase() === 'off' ? 'off' : 'idle';
+          state.segments = [{ fn: state.activeFn, o: 0 }];
+          state.pickTimer = freshTimer(state.activeFn === 'pick' ? ph0 : 'inactive');
+          state.transTimer = freshTimer(state.activeFn === 'trans' ? ph0 : 'inactive');
+          syncControls();
+          renderTimers();
+          renderHistory();
+          saveState();
+          renderAll();
+          step2.classList.add('hidden');
+          step1.classList.remove('hidden');
+          renderSegEditor();
+          offerUndo('Zmiana wyzerowana (zapisana w historii)', snap);
+        });
+
+        if (IS_IOS || !('vibrate' in navigator)) {
+          document.querySelectorAll('.vibrate-opt').forEach(el => el.classList.add('hidden'));
+        }
+        // PWA: praca offline (service worker) + prośba o trwałe przechowywanie danych.
+        // Na file:// service worker nie działa — wtedy po prostu pomijamy.
+        if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+          const hadController = Boolean(navigator.serviceWorker.controller);
+          navigator.serviceWorker.register('sw.js').then(reg => {
+            // Sprawdzaj aktualizacje przy powrocie do aplikacji
+            document.addEventListener('visibilitychange', () => {
+              if (document.visibilityState === 'visible') reg.update().catch(() => {});
+            });
+          }).catch(() => {});
+          let notified = false;
+          navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (!hadController || notified) return;
+            notified = true;
+            showToast('Dostępna nowa wersja aplikacji', { action: 'Odśwież', onAction: () => location.reload(), ms: 15000 });
+          });
+        }
+        if (navigator.storage && navigator.storage.persist) {
+          navigator.storage.persisted().then(p => { if (!p) navigator.storage.persist().catch(() => {}); }).catch(() => {});
+        }
+
+        // Odblokowanie dźwięku przy pierwszym dotknięciu ekranu
+        document.addEventListener('pointerdown', () => {
+          unlockAudio();
+          if (IS_IOS && state.soundEnabled) {
+            ensureAudioEls();
+            // Jednorazowe "odblokowanie" odtwarzacza dotknięciem (wymóg iOS)
+            if (!keepAliveEl._unlocked && keepAliveEl.paused) {
+              keepAliveEl._unlocked = true;
+              keepAliveEl.muted = true;
+              keepAliveEl.play().then(() => {
+                if (!state.bgEnabled) keepAliveEl.pause();
+                keepAliveEl.muted = false;
+              }).catch(() => { keepAliveEl.muted = false; keepAliveEl._unlocked = false; });
+            }
+          }
+          if (state.bgEnabled && (!keepAliveEl || keepAliveEl.paused)) startBackground();
+        }, { passive: true });
+
+        // Po powrocie do karty: od razu odśwież i odnów blokadę ekranu
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') {
+            autoPhaseCheck();
+            renderTimers();
+            renderAll();
+            applyWakeLock();
+          }
+        });
+
+        // Pierwsze renderowanie i start pętli czasu
+        autoPhaseCheck();
+        syncControls();
+        renderTimers();
+        renderAll();
+        renderHistory();
+        updateBackupInfo();
+        applyWakeLock();
+
+        setInterval(() => {
+          autoPhaseCheck();
+          renderTimers();
+        }, 1000);
+
+        setInterval(() => {
+          if (!state.simMode) {
+            renderAll();
+          }
+        }, 5000);
+      });
+    })();
+  </script>
+</body>
+</html>
