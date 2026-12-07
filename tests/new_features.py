@@ -113,6 +113,8 @@ with sync_playwright() as p:
     pg.evaluate("navigator.serviceWorker.ready")
     man = pg.evaluate("fetch('manifest.webmanifest').then(r => r.json())")
     check('manifest', man['short_name'] == 'NormaLive' and len(man['icons']) == 3)
+    swv = pg.evaluate("fetch('sw.js').then(r => r.text())")
+    check('sw.js ma wersję z builda', "const VERSION = '__VERSION__'" not in swv)
     for ic in man['icons'] + [{'src': 'icons/apple-touch-icon.png'}]:
         r = pg.evaluate(f"fetch('{ic['src']}').then(r => r.status + ' ' + r.headers.get('content-type'))")
         check('ikona ' + ic['src'], r.startswith('200') and 'png' in r, r)

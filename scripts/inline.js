@@ -16,6 +16,6 @@ fs.writeFileSync('dist/manifest.webmanifest', manifest);
 
 const hash = crypto.createHash('sha256').update(html).update(manifest)
   .update(fs.readFileSync('src/sw.js')).update(fs.readFileSync('scripts/icons.js')).digest('hex').slice(0, 10);
-fs.writeFileSync('dist/sw.js', fs.readFileSync('src/sw.js', 'utf8').replace('__VERSION__', hash));
+fs.writeFileSync('dist/sw.js', fs.readFileSync('src/sw.js', 'utf8').replace("const VERSION = '__VERSION__'", `const VERSION = '${hash}'`));
 fs.writeFileSync('dist/.nojekyll', '');
 console.log('dist/index.html gotowy, wersja', hash);

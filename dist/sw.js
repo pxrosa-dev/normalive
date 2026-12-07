@@ -1,6 +1,6 @@
 // Service worker NormaLive: cała aplikacja działa offline.
-// 205e54026b podmienia build (skrót zawartości) — każda nowa wersja = nowy cache.
-const VERSION = '__VERSION__';
+// __VERSION__ podmienia build (skrót zawartości) — każda nowa wersja = nowy cache.
+const VERSION = '205e54026b';
 const CACHE = 'normalive-' + VERSION;
 const FONT_CACHE = 'normalive-fonts';
 const ASSETS = [
