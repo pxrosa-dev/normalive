@@ -3,7 +3,8 @@
 Telefoniczne narzędzie (jedna strona HTML) do śledzenia normy na zmianie w magazynie:
 **Kompletacja** (domyślnie 22 lok./h) i **Transporty** (domyślnie 19 transp./h); normy ustawia się w ustawieniach.
 Na żywo: https://pxrosa-dev.github.io/normalive/ (push do `main` publikuje sam). Użytkownik pracuje
-głównie na nockach 22:00–06:00, przerwa 30 min. Interfejs i komentarze po polsku.
+głównie na nockach 22:00–06:00, przerwa 30 min. Interfejs po polsku albo po ukraińsku
+(przełącznik w ustawieniach), komentarze po polsku.
 
 ## Struktura
 
@@ -23,6 +24,8 @@ głównie na nockach 22:00–06:00, przerwa 30 min. Interfejs i komentarze po po
   - `new_features.py` — Cofnij, korekta odcinków, eksport/import, PWA offline (oczekiwane: „WSZYSTKO OK”)
   - `roadmap2.py` — alarm przed końcem przerwy, cel, normy, wykres tempa, statystyki historii, karta zmiany
     (oczekiwane: „WSZYSTKO OK”; zapisuje zrzuty `rm2_*.png` w bieżącym katalogu)
+  - `i18n.py` — tryb ukraiński: szuka pozostałych polskich słów (DOM, atrybuty, toasty, karta PNG), powrót na polski
+    daje identyczną stronę (oczekiwane: „WSZYSTKO OK”)
   - `verify_model.py` losuje też normy i cel (połowa scenariuszy).
   - Uruchamiaj z katalogu projektu, np. `python3 tests/verify_model.py dist/index.html 200`
 
@@ -78,6 +81,17 @@ głównie na nockach 22:00–06:00, przerwa 30 min. Interfejs i komentarze po po
 - Historia: `historyStats()` — średnie 7/30 dni, najlepsza zmiana, przestoje, cel osiągnięty, trend (5 ostatnich vs 5 wcześniejszych);
   słupki ostatnich 14 zmian (zielony = cel osiągnięty, bursztynowy = poniżej). Wpis historii zapisuje też `goal`.
 - Karta zmiany: `drawSummaryCard()` → PNG 1080×1350 na canvasie, `shareSummaryCard()` (udostępnianie albo pobranie).
+
+## Język (polski / ukraiński)
+
+- `state.lang` (`'pl' | 'uk'`, w `DEVICE_KEYS` — Cofnij i import go nie zmieniają; nowy stan: `uk`, gdy język telefonu to ukraiński).
+- Słownik `UK = { 'tekst polski': 'український' }` — klucz to polski tekst (ze `{zmiennymi}`).
+  **Każdy nowy tekst widoczny dla użytkownika:** w JS przez `T('…', { zmienne })` (odmiana: `TP(n, 'zmiana|zmiany|zmian')`),
+  w statycznym HTML wystarczy dopisać tłumaczenie do `UK` (klucz = przycięty tekst węzła / `title` / `aria-label`).
+  `translateStatic()` zapamiętuje polski oryginał w węźle, więc powrót na polski działa bez przeładowania.
+- Nie nazywaj zmiennych lokalnych `T` (przesłania funkcję tłumaczeń). Po zmianach tekstów uruchom `tests/i18n.py`.
+- Ukraińska terminologia: Комплектація / Транспортування, лок. / трансп. / тр., odbicie = скан, przestój = простій,
+  год / хв, pp = в. п., zwracanie się na „ти” (jak polskie „ty”).
 
 ## Cofnij, kopia, odcinki
 
