@@ -267,6 +267,11 @@
           <span id="soundStateBadge" class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-800 text-slate-400">WYŁ.</span>
         </button>
 
+        <button type="button" id="tapSoundToggleBtn" class="flex items-center justify-between bg-slate-900/90 border border-slate-700/80 hover:border-slate-600 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-200 transition">
+          <span>Dźwięk „pik” przy +1</span>
+          <span id="tapSoundStateBadge" class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-800 text-slate-400">WYŁ.</span>
+        </button>
+
         <button type="button" id="vibrateToggleBtn" class="vibrate-opt flex items-center justify-between bg-slate-900/90 border border-slate-700/80 hover:border-slate-600 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-200 transition">
           <span>Wibracje (Android)</span>
           <span id="vibrateStateBadge" class="px-2 py-0.5 rounded-md font-mono text-[11px] bg-slate-800 text-slate-400">WYŁ.</span>
@@ -351,6 +356,21 @@
     </section>
 
     <!-- =================================================================== -->
+    <!-- Ostatnie miejsce: notatka, od którego miejsca norma już nie działa   -->
+    <!-- =================================================================== -->
+    <section id="placeCard" class="card-surface rounded-2xl px-3 py-2.5 border-amber-500/25">
+      <label for="placeInput" class="flex items-baseline gap-2 mb-1.5 min-w-0">
+        <span class="shrink-0 text-[11px] font-bold uppercase tracking-wider text-amber-300/90">📍 Ostatnie miejsce</span>
+        <span class="truncate text-[11px] text-slate-500">dalej norma nie działa</span>
+      </label>
+      <div class="flex items-center gap-2">
+        <input type="text" id="placeInput" maxlength="60" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" placeholder="np. 12-04-B"
+          class="flex-1 min-w-0 h-11 bg-black/30 border border-white/10 focus:border-amber-400 rounded-xl px-3 text-base font-mono font-bold text-white placeholder:text-slate-600 placeholder:font-normal focus:outline-none transition" />
+        <button type="button" id="placeClearBtn" title="Wyczyść miejsce" aria-label="Wyczyść miejsce"
+          class="h-11 px-3.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 active:scale-95 border border-rose-500/40 text-rose-300 text-xs font-bold transition disabled:opacity-40 disabled:active:scale-100">✕ Wyczyść</button>
+      </div>
+    </section>
+
     <!-- =================================================================== -->
     <!-- Kompletacja (norma 22/h)                                             -->
     <!-- =================================================================== -->
@@ -701,6 +721,8 @@
         goalPct: 100,         // własny cel w % normy (mnoży plan)
         breakAlertEnabled: true,
         breakAlertKey: 0,     // minuta startu przerwy, dla której alarm już zadzwonił
+        tapSoundEnabled: true, // krótki „pik” po +1 (potwierdzenie)
+        lastPlace: '',        // ostatnie miejsce — od niego norma już nie działa (notatka)
 
         pickCount: 0,
         transCount: 0,
@@ -789,6 +811,15 @@
         'Odlicz przerwę od celu (przerwa nie liczy się do normy)': 'Відняти перерву від цілі (перерва не входить у норму)',
         'Alarm dźwiękowy (co 15 s)': 'Звуковий сигнал (кожні 15 с)',
         'Wibracje (Android)': 'Вібрація (Android)',
+        'Dźwięk „pik” przy +1': 'Звук «пік» при +1',
+        'Dźwięk przy +1 włączony': 'Звук при +1 увімкнено',
+        'Dźwięk przy +1 wyłączony': 'Звук при +1 вимкнено',
+        '📍 Ostatnie miejsce': '📍 Останнє місце',
+        'dalej norma nie działa': 'далі норма не діє',
+        'np. 12-04-B': 'напр. 12-04-B',
+        'Wyczyść miejsce': 'Очистити місце',
+        '✕ Wyczyść': '✕ Очистити',
+        'Wyczyszczono miejsce': 'Місце очищено',
         'Alarm przy zgaszonym ekranie': 'Сигнал при вимкненому екрані',
         'Alarm 2 min przed końcem przerwy': 'Сигнал за 2 хв до кінця перерви',
         'Ekran zawsze włączony': 'Екран завжди увімкнений',
@@ -1029,8 +1060,8 @@
           if (!key) continue;
           n.nodeValue = uk && UK[key] ? raw.replace(key, () => UK[key]) : raw;
         }
-        document.querySelectorAll('[title], [aria-label]').forEach(el => {
-          ['title', 'aria-label'].forEach(a => {
+        document.querySelectorAll('[title], [aria-label], [placeholder]').forEach(el => {
+          ['title', 'aria-label', 'placeholder'].forEach(a => {
             if (!el.hasAttribute(a)) return;
             el.__plA = el.__plA || {};
             if (el.__plA[a] == null) { if (!uk) return; el.__plA[a] = el.getAttribute(a); }
@@ -1107,6 +1138,8 @@
           merged.transNorm = clampNum(merged.transNorm, 1, 500, defaultState.transNorm);
           merged.goalPct = Math.round(clampNum(merged.goalPct, 50, 200, 100));
           merged.lang = merged.lang === 'uk' ? 'uk' : 'pl';
+          merged.tapSoundEnabled = merged.tapSoundEnabled !== false;
+          merged.lastPlace = typeof merged.lastPlace === 'string' ? merged.lastPlace.slice(0, 60) : '';
           // sąsiednie odcinki tej samej funkcji / o tej samej minucie -> jeden
           merged.segments = merged.segments.reduce((acc, g) => {
             const last = acc[acc.length - 1];
@@ -1163,7 +1196,7 @@
       // COFNIJ — migawka stanu przed akcją, przywracana przyciskiem w toaście
       // =====================================================================
       // Ustawienia tego urządzenia (dźwięk, tło, ekran, symulacja) zostają bez zmian.
-      const DEVICE_KEYS = ['soundEnabled', 'vibrateEnabled', 'wakeLockEnabled', 'bgEnabled', 'breakAlertEnabled', 'breakAlertKey', 'simMode', 'simTime', 'lastBackupAt', 'lang'];
+      const DEVICE_KEYS = ['soundEnabled', 'vibrateEnabled', 'wakeLockEnabled', 'bgEnabled', 'breakAlertEnabled', 'breakAlertKey', 'simMode', 'simTime', 'lastBackupAt', 'lang', 'tapSoundEnabled', 'lastPlace'];
       let undoSnap = null;
       function snapshot() { return JSON.stringify(state); }
       function offerUndo(text, snap) {
@@ -1224,6 +1257,29 @@
         gain.connect(ctx.destination);
         osc.start(startAt);
         osc.stop(startAt + dur + 0.02);
+      }
+
+      // Krótki „pik” potwierdzający +1 (Web Audio, bez wibracji; niezależny od alarmu)
+      function tapBeep() {
+        if (!state.tapSoundEnabled) return;
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          if (IS_IOS) { try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {} }
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+          const t = ctx.currentTime + 0.005;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1760, t);
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(0.22, t + 0.005);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.1);
+        } catch (e) {}
       }
 
       // kind: 'alarm' (przestój) | 'warn' (zostało < 1 min) | 'test'
@@ -2755,6 +2811,10 @@
         setBadge('bgStateBadge', state.bgEnabled);
         setBadge('wakeStateBadge', state.wakeLockEnabled, 'wakeLock' in navigator);
         setBadge('breakAlertStateBadge', state.breakAlertEnabled);
+        setBadge('tapSoundStateBadge', state.tapSoundEnabled);
+        const pli = document.getElementById('placeInput');
+        if (document.activeElement !== pli && pli.value !== state.lastPlace) pli.value = state.lastPlace;
+        document.getElementById('placeClearBtn').disabled = !state.lastPlace;
         document.getElementById('langToggleBtn').textContent = state.lang === 'uk' ? '🇵🇱 Polski' : '🇺🇦 Українська';
         const pni = document.getElementById('pickNormInput');
         const tni = document.getElementById('transNormInput');
@@ -2809,6 +2869,7 @@
 
         // --- KOMPLETACJA: +1, -1, wpisanie ręczne, pauza, reset 5:00 ---
         document.getElementById('pickPlusBtn').addEventListener('click', () => {
+          tapBeep();
           const snap = snapshot();
           const switched = state.activeFn !== 'pick';
           if (switched) switchFn('pick', true); // odbicie na drugiej funkcji = przełączenie
@@ -2858,6 +2919,7 @@
 
         // --- TRANSPORTY: +1, -1, wpisanie ręczne, pauza, reset 5:00 ---
         document.getElementById('transPlusBtn').addEventListener('click', () => {
+          tapBeep();
           const snap = snapshot();
           const switched = state.activeFn !== 'trans';
           if (switched) switchFn('trans', true); // odbicie na drugiej funkcji = przełączenie
@@ -3102,6 +3164,48 @@
             stopBackground();
             showToast(T('Praca w tle wyłączona'));
           }
+        });
+
+        document.getElementById('tapSoundToggleBtn').addEventListener('click', () => {
+          state.tapSoundEnabled = !state.tapSoundEnabled;
+          syncControls();
+          saveState();
+          if (state.tapSoundEnabled) { unlockAudio(); tapBeep(); }
+          showToast(state.tapSoundEnabled ? T('Dźwięk przy +1 włączony') : T('Dźwięk przy +1 wyłączony'));
+        });
+
+        // --- OSTATNIE MIEJSCE ---
+        const placeInput = document.getElementById('placeInput');
+        const placeClearBtn = document.getElementById('placeClearBtn');
+        placeInput.addEventListener('input', () => {
+          state.lastPlace = placeInput.value.slice(0, 60);
+          placeClearBtn.disabled = !state.lastPlace;
+          saveState();
+        });
+        placeInput.addEventListener('change', () => {
+          state.lastPlace = placeInput.value.trim().slice(0, 60);
+          placeInput.value = state.lastPlace;
+          placeClearBtn.disabled = !state.lastPlace;
+          saveState();
+        });
+        placeInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') placeInput.blur(); });
+        placeClearBtn.addEventListener('click', () => {
+          const prev = state.lastPlace;
+          if (!prev) return;
+          state.lastPlace = '';
+          placeInput.value = '';
+          placeClearBtn.disabled = true;
+          saveState();
+          showToast(T('Wyczyszczono miejsce'), {
+            action: T('Cofnij'), ms: 6000,
+            onAction: () => {
+              state.lastPlace = prev;
+              placeInput.value = prev;
+              placeClearBtn.disabled = false;
+              saveState();
+              showToast(T('Cofnięto'));
+            }
+          });
         });
 
         document.getElementById('breakAlertToggleBtn').addEventListener('click', () => {

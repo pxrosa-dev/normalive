@@ -26,6 +26,8 @@ głównie na nockach 22:00–06:00, przerwa 30 min. Interfejs po polsku albo po 
     (oczekiwane: „WSZYSTKO OK”; zapisuje zrzuty `rm2_*.png` w bieżącym katalogu)
   - `i18n.py` — tryb ukraiński: szuka pozostałych polskich słów (DOM, atrybuty, toasty, karta PNG), powrót na polski
     daje identyczną stronę (oczekiwane: „WSZYSTKO OK”)
+  - `beep_place.py` — „pik” przy +1 (przełącznik w ustawieniach) i pole „Ostatnie miejsce” (zapis, czyszczenie, Cofnij, język)
+    (oczekiwane: „WSZYSTKO OK”)
   - `verify_model.py` losuje też normy i cel (połowa scenariuszy).
   - Uruchamiaj z katalogu projektu, np. `python3 tests/verify_model.py dist/index.html 200`
 
@@ -73,6 +75,13 @@ głównie na nockach 22:00–06:00, przerwa 30 min. Interfejs po polsku albo po 
   (jednorazowo: repo → Settings → Pages → Source: „GitHub Actions”). Ścieżki są względne (działa pod `/<repo>/`).
 - Service worker: cache-first (działa bez zasięgu), czcionki Google cache'owane osobno; po nowym buildzie
   toast „Dostępna nowa wersja → Odśwież”. Strona prosi o `navigator.storage.persist()`.
+
+## Pik przy +1 i „Ostatnie miejsce”
+
+- `tapBeep()` — krótki ton 1760 Hz (Web Audio) po każdym +1 (nie po −1), niezależny od alarmu; `state.tapSoundEnabled`
+  (domyślnie włączony, przełącznik „Dźwięk „pik” przy +1”). Na iOS ustawia `audioSession.type = 'playback'` (gra mimo wyciszenia).
+- `state.lastPlace` — notatka (max 60 znaków) w karcie `#placeCard` nad Kompletacją; przycisk „✕ Wyczyść” z Cofnij w toaście.
+  Oba pola są w `DEVICE_KEYS` (Cofnij, import i reset zmiany ich nie ruszają). `translateStatic()` tłumaczy też `placeholder`.
 
 ## Wykresy, statystyki, karta
 
