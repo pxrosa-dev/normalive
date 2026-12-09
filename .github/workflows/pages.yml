@@ -1,5 +1,8 @@
 # Build + publikacja na GitHub Pages przy każdym pushu do main.
 # Jednorazowo: Settings → Pages → Source: "GitHub Actions".
+# Dwa zadania (jak w oficjalnym szablonie): publikacja w tym samym zadaniu co wgranie
+# paczki czasem nie widzi jej jeszcze w API ("No artifacts named github-pages").
+# Jeśli publikacja się nie uda: "Run workflow" (nowe uruchomienie), nie "Re-run".
 name: Pages
 on:
   push:
@@ -11,13 +14,10 @@ permissions:
   id-token: write
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -28,5 +28,12 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
